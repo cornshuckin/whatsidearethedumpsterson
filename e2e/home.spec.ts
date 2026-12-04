@@ -5,9 +5,12 @@ const lastMinuteOfEastWeek = new Date('2026-12-06T23:59:30-05:00')
 const westWeek = new Date('2026-12-09T12:00:00-05:00')
 
 const themeWeeks = [
+  { at: new Date('2026-12-23T12:00:00-05:00'), side: 'WEST', theme: 'Christmas week', town: 'Olive Hill' },
   { at: new Date('2026-12-30T12:00:00-05:00'), side: 'EAST', theme: 'New Year week', town: 'Grayson' },
   { at: new Date('2027-06-30T12:00:00-04:00'), side: 'EAST', theme: 'Fourth of July week', town: 'Grayson' },
+  { at: new Date('2027-11-24T12:00:00-05:00'), side: 'WEST', theme: 'Thanksgiving week', town: 'Olive Hill' },
   { at: new Date('2028-04-12T12:00:00-04:00'), side: 'WEST', theme: 'Easter week', town: 'Olive Hill' },
+  { at: new Date('2028-11-01T12:00:00-04:00'), side: 'EAST', theme: 'Halloween week', town: 'Grayson' },
 ] as const
 
 test('is titled with the question it answers', async ({ homePage, page }) => {
