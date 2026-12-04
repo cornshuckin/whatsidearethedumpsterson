@@ -13,17 +13,10 @@
   </head>
   <body>
     <main>
-      <h1>
-        <span class="lead">This week the dumpsters are on the</span>
+      <h1 aria-labelledby="lead side town">
+        <span class="lead" id="lead">This week the dumpsters are on the</span>
         <span class="middle">
           <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
-            <g data-glyph="plain">
-              <path class="fill" d="M12 40 L108 40 L100 26 L20 26 Z" />
-              <path class="fill" d="M18 48 L102 48 L94 98 L26 98 Z" />
-              <path d="M46 58 L46 88 M60 58 L60 88 M74 58 L74 88" />
-              <circle class="wheel" cx="38" cy="106" r="7" />
-              <circle class="wheel" cx="82" cy="106" r="7" />
-            </g>
             <g data-glyph="christmas">
               <path class="fill" d="M60 14 L92 54 L76 54 L102 90 L18 90 L44 54 L28 54 Z" />
               <path d="M52 90 L52 108 L68 108 L68 90" />
@@ -54,7 +47,21 @@
               <path d="M60 22 L60 112 M60 50 L80 38 M60 50 L40 38 M60 74 L84 60 M60 74 L36 60" />
             </g>
           </svg>
-          <span class="side" data-side></span>
+          <img
+            class="logo logo-east"
+            src="./src/assets/east-carter.webp"
+            alt="East Carter High School logo"
+            width="300"
+            height="299"
+          />
+          <img
+            class="logo logo-west"
+            src="./src/assets/west-carter.webp"
+            alt="West Carter High School logo"
+            width="640"
+            height="176"
+          />
+          <span class="side" id="side" data-side></span>
           <svg class="arrow arrow-east" viewBox="0 0 200 56" aria-hidden="true">
             <path d="M10 28 L140 28" />
             <path class="fill" d="M134 8 L186 28 L134 48 Z" />
@@ -63,7 +70,7 @@
             <path d="M190 28 L60 28" />
             <path class="fill" d="M66 8 L14 28 L66 48 Z" />
           </svg>
-          <span class="town"
+          <span class="town" id="town"
             >side<span class="spoken">,</span> <span aria-hidden="true">·</span>
             <span data-town></span
           ></span>
