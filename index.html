@@ -17,11 +17,26 @@
         <span class="lead">This week the dumpsters are on the</span>
         <span class="middle">
           <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
-            <path class="fill" d="M12 40 L108 40 L100 26 L20 26 Z" />
-            <path class="fill" d="M18 48 L102 48 L94 98 L26 98 Z" />
-            <path d="M46 58 L46 88 M60 58 L60 88 M74 58 L74 88" />
-            <circle class="wheel" cx="38" cy="106" r="7" />
-            <circle class="wheel" cx="82" cy="106" r="7" />
+            <g data-glyph="plain">
+              <path class="fill" d="M12 40 L108 40 L100 26 L20 26 Z" />
+              <path class="fill" d="M18 48 L102 48 L94 98 L26 98 Z" />
+              <path d="M46 58 L46 88 M60 58 L60 88 M74 58 L74 88" />
+              <circle class="wheel" cx="38" cy="106" r="7" />
+              <circle class="wheel" cx="82" cy="106" r="7" />
+            </g>
+            <g data-glyph="newyear">
+              <path
+                d="M60 10 L60 34 M60 86 L60 110 M10 60 L34 60 M86 60 L110 60 M25 25 L42 42 M78 78 L95 95 M95 25 L78 42 M42 78 L25 95"
+              />
+              <circle class="fill" cx="60" cy="60" r="14" />
+            </g>
+            <g data-glyph="easter">
+              <ellipse class="fill" cx="60" cy="64" rx="34" ry="46" />
+              <path d="M27 66 L37 56 L47 66 L57 56 L67 66 L77 56 L87 66 L93 60" />
+            </g>
+            <g data-glyph="july4">
+              <path class="fill" d="M60 10 L72 46 L110 46 L79 68 L91 106 L60 83 L29 106 L41 68 L10 46 L48 46 Z" />
+            </g>
           </svg>
           <span class="side" data-side></span>
           <svg class="arrow arrow-east" viewBox="0 0 200 56" aria-hidden="true">
@@ -39,7 +54,10 @@
         </span>
       </h1>
       <p class="note needs-javascript">This page needs JavaScript to work out this week’s side.</p>
-      <p class="note">Flips every Monday.</p>
+      <div class="footer">
+        <h2 class="badge" data-label hidden></h2>
+        <p class="note" data-note></p>
+      </div>
     </main>
   </body>
 </html>
