@@ -83,6 +83,26 @@ html[data-theme='july4'] {
   }
 }
 
+html[data-theme='mlk'] {
+  --accent: #c9a227;
+  --background: #f4eee2;
+  --ink: #1f2340;
+
+  [data-glyph='mlk'] {
+    display: inline;
+  }
+}
+
+html[data-theme='mothers'] {
+  --accent: #f08a9c;
+  --background: #ffe6d5;
+  --ink: #6a2c3e;
+
+  [data-glyph='mothers'] {
+    display: inline;
+  }
+}
+
 html[data-theme='newyear'] {
   --accent: #6c7bff;
   --background: #14163a;
@@ -93,12 +113,42 @@ html[data-theme='newyear'] {
   }
 }
 
+html[data-theme='presidents'] {
+  --accent: #c8102e;
+  --background: #ffffff;
+  --ink: #12306b;
+
+  [data-glyph='presidents'] {
+    display: inline;
+  }
+}
+
+html[data-theme='stpatricks'] {
+  --accent: #f5c542;
+  --background: #1e7a3e;
+  --ink: #ffffff;
+
+  [data-glyph='stpatricks'] {
+    display: inline;
+  }
+}
+
 html[data-theme='thanksgiving'] {
   --accent: #f2a541;
   --background: #6b3e1d;
   --ink: #fff1d6;
 
   [data-glyph='thanksgiving'] {
+    display: inline;
+  }
+}
+
+html[data-theme='valentines'] {
+  --accent: #ff4d7d;
+  --background: #ffd3e0;
+  --ink: #6b0f2e;
+
+  [data-glyph='valentines'] {
     display: inline;
   }
 }
@@ -142,6 +192,10 @@ html[data-theme='plain'] .icon {
   height: 56px;
   stroke-width: 8;
   width: 200px;
+}
+
+.cutout {
+  fill: var(--background);
 }
 
 .fill {

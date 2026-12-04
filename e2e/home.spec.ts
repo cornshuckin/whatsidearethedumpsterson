@@ -7,6 +7,11 @@ const westWeek = new Date('2026-12-09T12:00:00-05:00')
 const themeWeeks = [
   { at: new Date('2026-12-23T12:00:00-05:00'), side: 'WEST', theme: 'Christmas week', town: 'Olive Hill' },
   { at: new Date('2026-12-30T12:00:00-05:00'), side: 'EAST', theme: 'New Year week', town: 'Grayson' },
+  { at: new Date('2027-01-20T12:00:00-05:00'), side: 'WEST', theme: 'MLK Day week', town: 'Olive Hill' },
+  { at: new Date('2027-02-10T12:00:00-05:00'), side: 'EAST', theme: 'Valentine’s week', town: 'Grayson' },
+  { at: new Date('2027-02-17T12:00:00-05:00'), side: 'WEST', theme: 'Presidents’ Day week', town: 'Olive Hill' },
+  { at: new Date('2027-03-17T12:00:00-04:00'), side: 'WEST', theme: 'St Patrick’s week', town: 'Olive Hill' },
+  { at: new Date('2027-05-05T12:00:00-04:00'), side: 'EAST', theme: 'Mother’s Day week', town: 'Grayson' },
   { at: new Date('2027-06-30T12:00:00-04:00'), side: 'EAST', theme: 'Fourth of July week', town: 'Grayson' },
   { at: new Date('2027-11-24T12:00:00-05:00'), side: 'WEST', theme: 'Thanksgiving week', town: 'Olive Hill' },
   { at: new Date('2028-04-12T12:00:00-04:00'), side: 'WEST', theme: 'Easter week', town: 'Olive Hill' },
