@@ -4,6 +4,12 @@ const eastWeek = new Date('2026-12-02T12:00:00-05:00')
 const lastMinuteOfEastWeek = new Date('2026-12-06T23:59:30-05:00')
 const westWeek = new Date('2026-12-09T12:00:00-05:00')
 
+const themeWeeks = [
+  { at: new Date('2026-12-30T12:00:00-05:00'), side: 'EAST', theme: 'New Year week', town: 'Grayson' },
+  { at: new Date('2027-06-30T12:00:00-04:00'), side: 'EAST', theme: 'Fourth of July week', town: 'Grayson' },
+  { at: new Date('2028-04-12T12:00:00-04:00'), side: 'WEST', theme: 'Easter week', town: 'Olive Hill' },
+] as const
+
 test('is titled with the question it answers', async ({ homePage, page }) => {
   await homePage.goto(eastWeek)
   await expect(page).toHaveTitle('What side are the dumpsters on?')
@@ -13,6 +19,7 @@ test('shows EAST and Grayson during an EAST week', async ({ homePage }) => {
   await homePage.goto(eastWeek)
   await expect(homePage.week('EAST', 'Grayson')).toBeVisible()
   await expect(homePage.needsJavaScript).toBeHidden()
+  await expect(homePage.themeHeading).toBeHidden()
 })
 
 test('shows WEST and Olive Hill during a WEST week', async ({ homePage }) => {
@@ -27,11 +34,20 @@ test('flips a tab left open past Monday 00:00 Eastern', async ({ homePage }) => 
   await expect(homePage.week('WEST', 'Olive Hill')).toBeVisible()
 })
 
+for (const { at, side, theme, town } of themeWeeks) {
+  test(`shows the ${theme} theme and keeps the side`, async ({ homePage }) => {
+    await homePage.goto(at)
+    await expect(homePage.theme(theme)).toBeVisible()
+    await expect(homePage.week(side, town)).toBeVisible()
+  })
+}
+
 for (const [name, week] of [
-  ['an EAST', eastWeek],
-  ['a WEST', westWeek],
+  ['an EAST week', eastWeek],
+  ['a WEST week', westWeek],
+  ...themeWeeks.map(({ at, theme }) => [theme, at] as const),
 ] as const) {
-  test(`has no accessibility violations in ${name} week`, async ({ axe, homePage }) => {
+  test(`has no accessibility violations in ${name}`, async ({ axe, homePage }) => {
     await homePage.goto(week)
     expect((await axe().analyze()).violations).toEqual([])
   })

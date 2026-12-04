@@ -5,10 +5,12 @@ import type { Side } from '../../src/side'
 export class HomePage {
   readonly heading: Locator
   readonly needsJavaScript: Locator
+  readonly themeHeading: Locator
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1 })
     this.needsJavaScript = page.getByText('This page needs JavaScript to work out this week’s side.')
+    this.themeHeading = page.getByRole('heading', { level: 2 })
   }
 
   async goto(at: Date) {
@@ -22,6 +24,10 @@ export class HomePage {
 
   async open() {
     await this.page.goto('/')
+  }
+
+  theme(name: string): Locator {
+    return this.page.getByRole('heading', { level: 2, name })
   }
 
   week(side: Side, town: string): Locator {
