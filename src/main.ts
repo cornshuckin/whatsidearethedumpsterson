@@ -11,11 +11,14 @@ interface Theme {
 
 const plainNote = 'Flips every Monday.'
 const recheckEvery = 60_000
-const themes: Partial<Record<Holiday, Theme>> = {
+const themes: Record<Holiday, Theme> = {
   christmas: { label: 'Christmas week', pun: 'All that wrapping paper has to go somewhere.' },
   easter: { label: 'Easter week', pun: 'Hop to it.' },
+  fathers: { label: 'Father’s Day week', pun: 'Dad already knew which side.' },
   halloween: { label: 'Halloween week', pun: 'Something smells spooky.' },
   july4: { label: 'Fourth of July week', pun: 'Land of the free, home of the dumpsters.' },
+  labor: { label: 'Labor Day week', pun: 'Thank a sanitation worker.' },
+  memorial: { label: 'Memorial Day week', pun: 'Remember and honor.' },
   mlk: { label: 'MLK Day week', pun: 'A day on, not a day off.' },
   mothers: { label: 'Mother’s Day week', pun: 'Take it out before Mom asks.' },
   newyear: { label: 'New Year week', pun: 'New year. Same dumpsters.' },
@@ -23,6 +26,7 @@ const themes: Partial<Record<Holiday, Theme>> = {
   stpatricks: { label: 'St Patrick’s week', pun: 'Feeling lucky? Check the side first.' },
   thanksgiving: { label: 'Thanksgiving week', pun: 'Gobble, gobble, haul.' },
   valentines: { label: 'Valentine’s week', pun: 'Love is taking out the trash.' },
+  veterans: { label: 'Veterans Day week', pun: 'Thank you for your service.' },
 }
 const towns: Record<Side, string> = { EAST: 'Grayson', WEST: 'Olive Hill' }
 
@@ -33,7 +37,7 @@ function showThisWeek() {
   const theme = holiday ? themes[holiday] : undefined
 
   const root = document.documentElement
-  root.dataset.theme = theme && holiday ? holiday : 'plain'
+  root.dataset.theme = holiday ?? 'plain'
   root.dataset.week = side
 
   const texts: [string, string][] = [

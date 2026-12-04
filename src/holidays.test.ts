@@ -62,6 +62,12 @@ describe('themeFor', () => {
     ['2027-03-17T12:00:00-04:00', 'stpatricks'],
     ['2027-05-09T23:59:59-04:00', 'mothers'],
     ['2027-05-10T00:00:00-04:00', null],
+    ['2027-05-30T23:59:59-04:00', null],
+    ['2027-05-31T00:00:00-04:00', 'memorial'],
+    ['2027-06-20T23:59:59-04:00', 'fathers'],
+    ['2027-06-21T00:00:00-04:00', null],
+    ['2027-09-08T12:00:00-04:00', 'labor'],
+    ['2027-11-11T12:00:00-05:00', 'veterans'],
   ])('gives the week holding %s the theme %s', (instant, holiday) => {
     expect(themeFor(new Date(instant))).toBe(holiday)
   })
