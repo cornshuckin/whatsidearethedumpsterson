@@ -22,6 +22,10 @@ export class HomePage {
     await this.page.clock.runFor(milliseconds)
   }
 
+  logo(school: string): Locator {
+    return this.page.getByRole('img', { name: `${school} High School logo` })
+  }
+
   async open() {
     await this.page.goto('/')
   }
