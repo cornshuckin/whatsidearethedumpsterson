@@ -55,6 +55,17 @@ describe('themeFor', () => {
     expect(themeFor(new Date('2027-11-29T00:00:00-05:00'))).toBeNull()
   })
 
+  it.each([
+    ['2027-01-18T00:00:00-05:00', 'mlk'],
+    ['2027-02-14T23:59:59-05:00', 'valentines'],
+    ['2027-02-15T00:00:00-05:00', 'presidents'],
+    ['2027-03-17T12:00:00-04:00', 'stpatricks'],
+    ['2027-05-09T23:59:59-04:00', 'mothers'],
+    ['2027-05-10T00:00:00-04:00', null],
+  ])('gives the week holding %s the theme %s', (instant, holiday) => {
+    expect(themeFor(new Date(instant))).toBe(holiday)
+  })
+
   it('gives a week with no holiday no theme', () => {
     expect(themeFor(new Date('2026-12-09T12:00:00-05:00'))).toBeNull()
   })
