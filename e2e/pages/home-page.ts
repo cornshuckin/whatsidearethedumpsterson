@@ -3,9 +3,11 @@ import type { Locator, Page } from '@playwright/test'
 import type { Side } from '../../src/side'
 
 export class HomePage {
+  readonly heading: Locator
   readonly needsJavaScript: Locator
 
   constructor(private readonly page: Page) {
+    this.heading = page.getByRole('heading', { level: 1 })
     this.needsJavaScript = page.getByText('This page needs JavaScript to work out this week’s side.')
   }
 

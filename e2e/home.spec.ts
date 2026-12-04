@@ -1,8 +1,8 @@
 import { expect, test } from './fixtures.js'
 
 const eastWeek = new Date('2026-12-02T12:00:00-05:00')
-const westWeek = new Date('2026-12-09T12:00:00-05:00')
 const lastMinuteOfEastWeek = new Date('2026-12-06T23:59:30-05:00')
+const westWeek = new Date('2026-12-09T12:00:00-05:00')
 
 test('is titled with the question it answers', async ({ homePage, page }) => {
   await homePage.goto(eastWeek)
@@ -40,8 +40,9 @@ for (const [name, week] of [
 test.describe('with JavaScript off', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('says it needs JavaScript', async ({ homePage }) => {
+  test('says it needs JavaScript instead of half a heading', async ({ homePage }) => {
     await homePage.open()
     await expect(homePage.needsJavaScript).toBeVisible()
+    await expect(homePage.heading).toBeHidden()
   })
 })

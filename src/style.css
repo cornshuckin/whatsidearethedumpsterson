@@ -107,7 +107,7 @@ h1 {
   font-size: 0;
 }
 
-html:not([data-week]) .middle {
+html:not([data-week]) h1 {
   visibility: hidden;
 }
 
