@@ -63,6 +63,16 @@ html[data-theme='easter'] {
   }
 }
 
+html[data-theme='fathers'] {
+  --accent: #4f8fd6;
+  --background: #ddebfa;
+  --ink: #102a4c;
+
+  [data-glyph='fathers'] {
+    display: inline;
+  }
+}
+
 html[data-theme='halloween'] {
   --accent: #7b3fbf;
   --background: #141414;
@@ -79,6 +89,26 @@ html[data-theme='july4'] {
   --ink: #ffffff;
 
   [data-glyph='july4'] {
+    display: inline;
+  }
+}
+
+html[data-theme='labor'] {
+  --accent: #ff8a1f;
+  --background: #1f3b5c;
+  --ink: #ffc233;
+
+  [data-glyph='labor'] {
+    display: inline;
+  }
+}
+
+html[data-theme='memorial'] {
+  --accent: #b8c4d9;
+  --background: #1c2b4a;
+  --ink: #ffffff;
+
+  [data-glyph='memorial'] {
     display: inline;
   }
 }
@@ -149,6 +179,16 @@ html[data-theme='valentines'] {
   --ink: #6b0f2e;
 
   [data-glyph='valentines'] {
+    display: inline;
+  }
+}
+
+html[data-theme='veterans'] {
+  --accent: #c9a227;
+  --background: #3d4a2a;
+  --ink: #f3ebd2;
+
+  [data-glyph='veterans'] {
     display: inline;
   }
 }
