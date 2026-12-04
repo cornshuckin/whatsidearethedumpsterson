@@ -12,12 +12,12 @@ const easternDate = new Intl.DateTimeFormat('en-CA', {
 const dayMs = 24 * 60 * 60 * 1000
 
 export function sideFor(instant: Date): Side {
-  const days = dayNumber(easternDate.format(instant)) - dayNumber(anchorWeek.monday)
+  const days = epochDay(easternDate.format(instant)) - epochDay(anchorWeek.monday)
   const weeks = Math.floor(days / 7)
   const otherSide = anchorWeek.side === 'EAST' ? 'WEST' : 'EAST'
   return weeks % 2 === 0 ? anchorWeek.side : otherSide
 }
 
-function dayNumber(isoDate: string): number {
+function epochDay(isoDate: string): number {
   return Date.parse(`${isoDate}T00:00:00Z`) / dayMs
 }
