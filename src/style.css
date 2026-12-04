@@ -39,6 +39,24 @@ h1 {
   margin: 0;
 }
 
+html[data-theme='easter'] {
+  --accent: #ffb3d1;
+  --background: #efe4ff;
+  --ink: #2d1a5c;
+}
+
+html[data-theme='july4'] {
+  --accent: #e8423f;
+  --background: #0e2a66;
+  --ink: #ffffff;
+}
+
+html[data-theme='newyear'] {
+  --accent: #6c7bff;
+  --background: #14163a;
+  --ink: #ffd84d;
+}
+
 .lead {
   font-size: 17px;
   font-weight: 800;
@@ -96,11 +114,30 @@ h1 {
   font-weight: 800;
 }
 
+.footer {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.badge {
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin: 0;
+  padding: 8px 16px;
+  text-transform: uppercase;
+}
+
 .note {
   font-size: 20px;
   font-weight: 600;
   line-height: 1.35;
   margin: 0;
+  text-wrap: balance;
 }
 
 .spoken {
