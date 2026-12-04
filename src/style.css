@@ -43,12 +43,32 @@ h1 {
   display: none;
 }
 
+html[data-theme='christmas'] {
+  --accent: #f2c14e;
+  --background: #8e1b1b;
+  --ink: #fff6e0;
+
+  [data-glyph='christmas'] {
+    display: inline;
+  }
+}
+
 html[data-theme='easter'] {
   --accent: #ffb3d1;
   --background: #efe4ff;
   --ink: #2d1a5c;
 
   [data-glyph='easter'] {
+    display: inline;
+  }
+}
+
+html[data-theme='halloween'] {
+  --accent: #7b3fbf;
+  --background: #141414;
+  --ink: #ff9a2e;
+
+  [data-glyph='halloween'] {
     display: inline;
   }
 }
@@ -69,6 +89,16 @@ html[data-theme='newyear'] {
   --ink: #ffd84d;
 
   [data-glyph='newyear'] {
+    display: inline;
+  }
+}
+
+html[data-theme='thanksgiving'] {
+  --accent: #f2a541;
+  --background: #6b3e1d;
+  --ink: #fff1d6;
+
+  [data-glyph='thanksgiving'] {
     display: inline;
   }
 }
@@ -116,6 +146,10 @@ html[data-theme='plain'] [data-glyph='plain'] {
 
 .fill {
   fill: var(--accent);
+}
+
+.ink {
+  fill: var(--ink);
 }
 
 .wheel {
