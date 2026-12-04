@@ -23,10 +23,9 @@ function showThisWeek() {
   const side = sideFor(now)
   const holiday = themeFor(now)
   const theme = holiday ? themes[holiday] : undefined
-  const look = theme && holiday ? holiday : 'plain'
 
   const root = document.documentElement
-  root.dataset.theme = look
+  root.dataset.theme = theme && holiday ? holiday : 'plain'
   root.dataset.week = side
 
   const texts: [string, string][] = [
@@ -41,9 +40,6 @@ function showThisWeek() {
   }
 
   document.querySelector<HTMLElement>('[data-label]')?.toggleAttribute('hidden', !theme)
-  for (const glyph of document.querySelectorAll<SVGGElement>('[data-glyph]')) {
-    glyph.style.display = glyph.dataset.glyph === look ? '' : 'none'
-  }
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--background').trim())

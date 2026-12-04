@@ -39,22 +39,42 @@ h1 {
   margin: 0;
 }
 
+[data-glyph] {
+  display: none;
+}
+
 html[data-theme='easter'] {
   --accent: #ffb3d1;
   --background: #efe4ff;
   --ink: #2d1a5c;
+
+  [data-glyph='easter'] {
+    display: inline;
+  }
 }
 
 html[data-theme='july4'] {
   --accent: #e8423f;
   --background: #0e2a66;
   --ink: #ffffff;
+
+  [data-glyph='july4'] {
+    display: inline;
+  }
 }
 
 html[data-theme='newyear'] {
   --accent: #6c7bff;
   --background: #14163a;
   --ink: #ffd84d;
+
+  [data-glyph='newyear'] {
+    display: inline;
+  }
+}
+
+html[data-theme='plain'] [data-glyph='plain'] {
+  display: inline;
 }
 
 .lead {
