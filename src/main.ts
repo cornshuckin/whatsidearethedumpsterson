@@ -16,8 +16,13 @@ const themes: Partial<Record<Holiday, Theme>> = {
   easter: { label: 'Easter week', pun: 'Hop to it.' },
   halloween: { label: 'Halloween week', pun: 'Something smells spooky.' },
   july4: { label: 'Fourth of July week', pun: 'Land of the free, home of the dumpsters.' },
+  mlk: { label: 'MLK Day week', pun: 'A day on, not a day off.' },
+  mothers: { label: 'Mother’s Day week', pun: 'Take it out before Mom asks.' },
   newyear: { label: 'New Year week', pun: 'New year. Same dumpsters.' },
+  presidents: { label: 'Presidents’ Day week', pun: 'Executive order: take out the trash.' },
+  stpatricks: { label: 'St Patrick’s week', pun: 'Feeling lucky? Check the side first.' },
   thanksgiving: { label: 'Thanksgiving week', pun: 'Gobble, gobble, haul.' },
+  valentines: { label: 'Valentine’s week', pun: 'Love is taking out the trash.' },
 }
 const towns: Record<Side, string> = { EAST: 'Grayson', WEST: 'Olive Hill' }
 
