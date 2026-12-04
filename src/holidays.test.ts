@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { holidaysIn, themeFor } from './holidays'
+import { holidaysIn, themeFor, winningHoliday } from './holidays'
 
 describe('holidaysIn', () => {
   it.each([2025, 2026, 2027])('puts the fixed-date holidays on their dates in %i', (year) => {
@@ -53,5 +53,16 @@ describe('themeFor', () => {
     expect(themeFor(new Date('2026-12-28T00:00:00-05:00'))).toBe('newyear')
     expect(themeFor(new Date('2027-01-03T23:59:59-05:00'))).toBe('newyear')
     expect(themeFor(new Date('2027-01-04T00:00:00-05:00'))).toBeNull()
+  })
+})
+
+describe('winningHoliday', () => {
+  it('lets a tier 1 holiday beat a tier 2 holiday listed before it', () => {
+    expect(winningHoliday(['valentines', 'christmas'])).toBe('christmas')
+    expect(winningHoliday(['veterans', 'halloween'])).toBe('halloween')
+  })
+
+  it('gives no theme when there is no holiday', () => {
+    expect(winningHoliday([])).toBeNull()
   })
 })

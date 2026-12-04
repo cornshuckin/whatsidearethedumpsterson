@@ -1,4 +1,4 @@
-import { easternDay, epochDay, isoDateOf } from './eastern'
+import { easternDay, epochDay, isoDateOf, mondayOf } from './eastern'
 
 export type Holiday =
   | 'christmas'
@@ -17,7 +17,23 @@ export type Holiday =
   | 'valentines'
   | 'veterans'
 
-const tierOne: readonly Holiday[] = ['christmas', 'easter', 'halloween', 'july4', 'newyear', 'thanksgiving']
+const tierOf: Record<Holiday, 1 | 2> = {
+  christmas: 1,
+  easter: 1,
+  fathers: 2,
+  halloween: 1,
+  july4: 1,
+  labor: 2,
+  memorial: 2,
+  mlk: 2,
+  mothers: 2,
+  newyear: 1,
+  presidents: 2,
+  stpatricks: 2,
+  thanksgiving: 1,
+  valentines: 2,
+  veterans: 2,
+}
 
 const sunday = 0
 const monday = 1
@@ -44,16 +60,20 @@ export function holidaysIn(year: number): Record<Holiday, string> {
 }
 
 export function themeFor(instant: Date): Holiday | null {
-  const today = easternDay(instant)
-  const weekStart = today - ((today + 3) % 7)
+  const weekStart = mondayOf(easternDay(instant))
   const weekEnd = weekStart + 6
-  const years = new Set([isoDateOf(weekStart), isoDateOf(weekEnd)].map((date) => Number(date.slice(0, 4))))
+  const years = new Set([weekStart, weekEnd].map((day) => Number(isoDateOf(day).slice(0, 4))))
   const inWeek = [...years].flatMap((year) =>
-    Object.entries(holidaysIn(year))
-      .filter(([, date]) => epochDay(date) >= weekStart && epochDay(date) <= weekEnd)
-      .map(([holiday]) => holiday as Holiday),
+    (Object.entries(holidaysIn(year)) as [Holiday, string][])
+      .map(([holiday, date]) => ({ day: epochDay(date), holiday }))
+      .filter(({ day }) => day >= weekStart && day <= weekEnd)
+      .map(({ holiday }) => holiday),
   )
-  return inWeek.find((holiday) => tierOne.includes(holiday)) ?? inWeek[0] ?? null
+  return winningHoliday(inWeek)
+}
+
+export function winningHoliday(holidays: readonly Holiday[]): Holiday | null {
+  return [...holidays].sort((a, b) => tierOf[a] - tierOf[b])[0] ?? null
 }
 
 function easterSunday(year: number): string {
