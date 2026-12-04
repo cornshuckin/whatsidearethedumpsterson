@@ -26,4 +26,4 @@ yarn playwright install chromium
 
 TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet.
 
-Infrastructure and deploys live in the private `cornshuckin-infra` repo ([ADR 0002](docs/adr/0002-infrastructure-lives-in-a-private-repo.md)).
+Merging to `main` deploys the site to AWS from GitHub Actions through OIDC, with no stored keys. The infrastructure is managed outside this repo.
