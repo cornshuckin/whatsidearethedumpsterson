@@ -17,7 +17,7 @@ export function epochDay(isoDate: string): number {
   return Date.parse(`${isoDate}T00:00:00Z`) / dayMs
 }
 
-export function isoDateOf(day: number): string {
+export function isoDateFromEpochDay(day: number): string {
   return new Date(day * dayMs).toISOString().slice(0, 10)
 }
 
