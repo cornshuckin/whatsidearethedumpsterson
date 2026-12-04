@@ -13,7 +13,6 @@ test-results/
 playwright-report/
 blob-report/
 
-# Secrets live in AWS Secrets Manager, never in git
 .env
 .env.*
 !.env.example
