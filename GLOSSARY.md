@@ -32,6 +32,10 @@ _Avoid_: event, occasion
 A week that contains a holiday, shown in that holiday's look for the whole week.
 _Avoid_: holiday week, special week
 
+**Plain week**:
+A week with no holiday, so no theme. The page shows the school logo for that week's side.
+_Avoid_: normal week, default week
+
 **Tier**:
 A holiday's rank, used when two holidays land in the same week. Tier 1 beats tier 2.
 _Avoid_: priority, weight

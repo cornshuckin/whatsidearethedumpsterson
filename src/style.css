@@ -103,8 +103,8 @@ html[data-theme='thanksgiving'] {
   }
 }
 
-html[data-theme='plain'] [data-glyph='plain'] {
-  display: inline;
+html[data-theme='plain'] .icon {
+  display: none;
 }
 
 .lead {
@@ -148,12 +148,22 @@ html[data-theme='plain'] [data-glyph='plain'] {
   fill: var(--accent);
 }
 
-.ink {
-  fill: var(--ink);
+.logo {
+  display: none;
+  height: auto;
+  max-width: 80vw;
 }
 
-.wheel {
-  fill: var(--background);
+.logo-east {
+  width: 150px;
+}
+
+.logo-west {
+  width: 320px;
+}
+
+.ink {
+  fill: var(--ink);
 }
 
 .side {
@@ -204,6 +214,11 @@ html:not([data-week]) h1 {
 
 html[data-week] .needs-javascript {
   display: none;
+}
+
+html[data-theme='plain'][data-week='EAST'] .logo-east,
+html[data-theme='plain'][data-week='WEST'] .logo-west {
+  display: block;
 }
 
 html[data-week='EAST'] .arrow-west,

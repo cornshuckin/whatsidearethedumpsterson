@@ -37,6 +37,25 @@ test('flips a tab left open past Monday 00:00 Eastern', async ({ homePage }) => 
   await expect(homePage.week('WEST', 'Olive Hill')).toBeVisible()
 })
 
+test('shows the East Carter logo during a plain EAST week', async ({ homePage }) => {
+  await homePage.goto(eastWeek)
+  await expect(homePage.logo('East Carter')).toBeVisible()
+  await expect(homePage.logo('West Carter')).toBeHidden()
+})
+
+test('shows the West Carter logo during a plain WEST week', async ({ homePage }) => {
+  await homePage.goto(westWeek)
+  await expect(homePage.logo('West Carter')).toBeVisible()
+  await expect(homePage.logo('East Carter')).toBeHidden()
+})
+
+test('shows no school logo in a theme week', async ({ homePage }) => {
+  await homePage.goto(themeWeeks[0].at)
+  await expect(homePage.theme(themeWeeks[0].theme)).toBeVisible()
+  await expect(homePage.logo('East Carter')).toBeHidden()
+  await expect(homePage.logo('West Carter')).toBeHidden()
+})
+
 for (const { at, side, theme, town } of themeWeeks) {
   test(`shows the ${theme} theme and keeps the side`, async ({ homePage }) => {
     await homePage.goto(at)
