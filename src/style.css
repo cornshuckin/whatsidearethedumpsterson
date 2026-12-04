@@ -56,22 +56,22 @@ h1 {
   margin: auto 0;
 }
 
-.icon {
+.icon,
+.arrow {
   fill: none;
-  height: 150px;
   stroke: var(--ink);
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.icon {
+  height: 150px;
   stroke-width: 5;
   width: 150px;
 }
 
 .arrow {
-  fill: none;
   height: 56px;
-  stroke: var(--ink);
-  stroke-linecap: round;
-  stroke-linejoin: round;
   stroke-width: 8;
   width: 200px;
 }
@@ -105,6 +105,14 @@ h1 {
 
 .spoken {
   font-size: 0;
+}
+
+html:not([data-week]) .middle {
+  visibility: hidden;
+}
+
+html[data-week] .needs-javascript {
+  display: none;
 }
 
 html[data-week='EAST'] .arrow-west,
