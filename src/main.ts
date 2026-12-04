@@ -12,9 +12,12 @@ interface Theme {
 const plainNote = 'Flips every Monday.'
 const recheckEvery = 60_000
 const themes: Partial<Record<Holiday, Theme>> = {
+  christmas: { label: 'Christmas week', pun: 'All that wrapping paper has to go somewhere.' },
   easter: { label: 'Easter week', pun: 'Hop to it.' },
+  halloween: { label: 'Halloween week', pun: 'Something smells spooky.' },
   july4: { label: 'Fourth of July week', pun: 'Land of the free, home of the dumpsters.' },
   newyear: { label: 'New Year week', pun: 'New year. Same dumpsters.' },
+  thanksgiving: { label: 'Thanksgiving week', pun: 'Gobble, gobble, haul.' },
 }
 const towns: Record<Side, string> = { EAST: 'Grayson', WEST: 'Olive Hill' }
 

@@ -43,6 +43,18 @@ describe('themeFor', () => {
     expect(themeFor(new Date('2026-12-27T23:59:59-05:00'))).toBe('christmas')
   })
 
+  it('gives Halloween week its theme across the end of daylight saving time', () => {
+    expect(themeFor(new Date('2028-10-29T23:59:59-04:00'))).toBeNull()
+    expect(themeFor(new Date('2028-10-30T00:00:00-04:00'))).toBe('halloween')
+    expect(themeFor(new Date('2028-11-05T23:59:59-05:00'))).toBe('halloween')
+  })
+
+  it('gives Thanksgiving week its theme from Monday to Sunday', () => {
+    expect(themeFor(new Date('2027-11-22T00:00:00-05:00'))).toBe('thanksgiving')
+    expect(themeFor(new Date('2027-11-28T23:59:59-05:00'))).toBe('thanksgiving')
+    expect(themeFor(new Date('2027-11-29T00:00:00-05:00'))).toBeNull()
+  })
+
   it('gives a week with no holiday no theme', () => {
     expect(themeFor(new Date('2026-12-09T12:00:00-05:00'))).toBeNull()
   })
