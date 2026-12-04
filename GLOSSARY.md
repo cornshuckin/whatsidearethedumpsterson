@@ -8,7 +8,11 @@ Carter County's public dumpsters alternate each week between the east end of the
 
 **Side**:
 The end of Carter County that has the dumpsters in a given week: **EAST** (Grayson) or **WEST** (Olive Hill).
-_Avoid_: location, town, site
+_Avoid_: location, site
+
+**Town**:
+The town at a side's end of the county: Grayson for EAST, Olive Hill for WEST. The page names it beside the side.
+_Avoid_: calling a side a town
 
 **Week**:
 Monday 00:00 to Sunday 23:59, Eastern time. The side holds for a whole week and flips at the start of the next.

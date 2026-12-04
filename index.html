@@ -3,11 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Which end of Carter County, KY has the public dumpsters this week: east (Grayson) or west (Olive Hill)."
+    />
+    <meta name="theme-color" content="#ffe14d" />
     <title>What side are the dumpsters on?</title>
+    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <main>
-      <h1>What side are the dumpsters on?</h1>
+      <h1>
+        <span class="lead">This week the dumpsters are on the</span>
+        <span class="middle">
+          <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+            <path class="fill" d="M12 40 L108 40 L100 26 L20 26 Z" />
+            <path class="fill" d="M18 48 L102 48 L94 98 L26 98 Z" />
+            <path d="M46 58 L46 88 M60 58 L60 88 M74 58 L74 88" />
+            <circle class="wheel" cx="38" cy="106" r="7" />
+            <circle class="wheel" cx="82" cy="106" r="7" />
+          </svg>
+          <span class="side" data-side></span>
+          <svg class="arrow arrow-east" viewBox="0 0 200 56" aria-hidden="true">
+            <path d="M10 28 L140 28" />
+            <path class="fill" d="M134 8 L186 28 L134 48 Z" />
+          </svg>
+          <svg class="arrow arrow-west" viewBox="0 0 200 56" aria-hidden="true">
+            <path d="M190 28 L60 28" />
+            <path class="fill" d="M66 8 L14 28 L66 48 Z" />
+          </svg>
+          <span class="town"
+            >side<span class="spoken">,</span> <span aria-hidden="true">·</span>
+            <span data-town></span
+          ></span>
+        </span>
+      </h1>
+      <p class="note needs-javascript">This page needs JavaScript to work out this week’s side.</p>
+      <p class="note">Flips every Monday.</p>
     </main>
   </body>
 </html>
