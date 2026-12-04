@@ -1,2 +1,29 @@
 # whatsidearethedumpsterson
-Which end of Carter County, KY has the dumpsters this week: EAST (Grayson) or WEST (Olive Hill).
+
+Which end of Carter County, KY has the dumpsters this week: **EAST** (Grayson) or **WEST** (Olive Hill).
+
+The side alternates every week, so the page works it out from one known week (see [ADR 0001](docs/adr/0001-compute-the-side-from-an-anchor-week.md)). Words are defined in [GLOSSARY.md](GLOSSARY.md); the v1 spec is [#1](https://github.com/cornshuckin/whatsidearethedumpsterson/issues/1).
+
+## Run it
+
+Needs [asdf](https://asdf-vm.com) for Node (version in `.tool-versions`) and Corepack for Yarn 4:
+
+```sh
+asdf install
+npm install -g corepack@latest && corepack enable && asdf reshim nodejs
+yarn install
+yarn playwright install chromium
+```
+
+| Command | What it does |
+|---|---|
+| `yarn dev` | Serves the page locally with hot reload |
+| `yarn lint` | ESLint, including alphabetical ordering |
+| `yarn typecheck` | `tsc --noEmit` |
+| `yarn test` | Unit tests (Vitest) |
+| `yarn e2e` | Builds, serves and checks the page in desktop and phone Chrome (Playwright) |
+| `yarn build` | Writes the static site to `dist/` |
+
+TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet.
+
+Infrastructure and deploys live in the private `cornshuckin-infra` repo ([ADR 0002](docs/adr/0002-infrastructure-lives-in-a-private-repo.md)).
