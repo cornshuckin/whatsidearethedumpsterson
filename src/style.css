@@ -198,7 +198,7 @@ html[data-theme='plain'] .icon {
 }
 
 html[data-theme='plain'][data-week='EAST'] {
-  --accent: #d2122e;
+  --accent: #e5323f;
   --background: #16244a;
   --ink: #ffffff;
 }
