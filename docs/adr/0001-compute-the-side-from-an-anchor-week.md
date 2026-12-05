@@ -11,4 +11,4 @@ The local radio stations (WGOH/WUGO, wgohwugo.com) post a one-line notice each w
 
 ## Consequences
 
-If the county ever skips or repeats a week, every later week comes out wrong until the anchor is moved. The weekly check catches this the same week. The fix is to move the anchor week, not to add exceptions. Revisit this if exceptions turn out to be regular.
+If the county ever skips or repeats a week, every later week comes out wrong until the anchor is moved. The weekly check catches this the same week. GitHub pauses scheduled workflows in a public repo after 60 days without activity, so a long quiet spell can silence the check; GitHub emails the owner before it does. The fix is to move the anchor week, not to add exceptions. Revisit this if exceptions turn out to be regular.

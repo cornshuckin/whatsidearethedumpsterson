@@ -8,7 +8,7 @@ export type NoticeCheck =
   | { status: 'missing' }
 
 const notice =
-  /clean up dumpsters will be open on the (EAST|WEST) END of Carter County this week\D{0,3}\((\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}\/\d{1,2})\)/i
+  /clean up dumpsters will be open on the (EAST|WEST) END of Carter County this week\D{0,6}\((\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}\/\d{1,2})\)/i
 
 export function checkNotice(html: string, now: Date): NoticeCheck {
   const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')

@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 
 import { checkNotice } from './radio-notice'
 
+const fridayOfTheNovember30Week = new Date('2026-12-04T12:00:00-05:00')
 const radioPage = (notice: string) => `<div class="et_pb_code_inner"><div class="scrolling-text">
   <div class="scrolling-inner">
     ${notice}
   </div>
 </div>`
-const fridayOfTheNovember30Week = new Date('2026-12-04T12:00:00-05:00')
 const wednesdayOfTheNovember30Week = new Date('2026-12-02T07:00:00-05:00')
 
 describe('checkNotice', () => {
@@ -34,5 +34,6 @@ describe('checkNotice', () => {
   it('reads a notice for the week that crosses New Year', () => {
     const page = radioPage('Carter County clean up dumpsters will be open on the WEST END of Carter County this week (12/30 - 1/1), 8:00 AM until 2:30 PM')
     expect(checkNotice(page, new Date('2026-12-30T07:00:00-05:00'))).toEqual({ side: 'WEST', status: 'agrees' })
+    expect(checkNotice(page, new Date('2027-01-01T12:00:00-05:00'))).toEqual({ side: 'WEST', status: 'agrees' })
   })
 })

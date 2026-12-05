@@ -12,6 +12,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: ./.github/actions/setup
@@ -20,6 +21,7 @@ jobs:
       - name: Raise the mismatch as an issue
         if: failure()
         env:
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -28,5 +30,5 @@ jobs:
           if [ -n "$open" ]; then
             gh issue comment "$open" --body "The side check failed again: $RUN"
           else
-            gh issue create --label side-check --title "The radio site and the page disagree about this week's side" --body "The weekly side check failed. The run log says whether the radio named the other side, posted dates for another week, or had no notice: $RUN"
+            gh issue create --label side-check --title "The weekly side check failed" --body "The run log says whether the radio named the other side, posted dates for another week, had no notice, or the check itself broke: $RUN"
           fi
