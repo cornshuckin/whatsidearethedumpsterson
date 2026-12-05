@@ -22,10 +22,6 @@ export class HomePage {
     await this.open()
   }
 
-  hours(text: string): Locator {
-    return this.page.getByText(text, { exact: true })
-  }
-
   async leaveOpenFor(milliseconds: number) {
     await this.page.clock.runFor(milliseconds)
   }
@@ -36,6 +32,10 @@ export class HomePage {
 
   async open() {
     await this.page.goto('/')
+  }
+
+  says(text: string): Locator {
+    return this.page.getByText(text, { exact: true })
   }
 
   theme(name: string): Locator {
