@@ -272,6 +272,13 @@ html[data-theme='plain'] .icon {
   font-weight: 800;
 }
 
+.hours {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
 .footer {
   align-items: center;
   display: flex;

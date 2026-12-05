@@ -18,6 +18,10 @@ export class HomePage {
     await this.open()
   }
 
+  hours(text: string): Locator {
+    return this.page.getByText(text, { exact: true })
+  }
+
   async leaveOpenFor(milliseconds: number) {
     await this.page.clock.runFor(milliseconds)
   }
