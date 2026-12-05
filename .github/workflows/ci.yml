@@ -8,31 +8,14 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .tool-versions
-
-      - name: Enable Yarn
-        run: |
-          npm install -g corepack@latest
-          corepack enable
-
-      - name: Cache Yarn artifacts
-        uses: actions/cache@v6
-        with:
-          path: ~/.yarn/berry/cache
-          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
-          restore-keys: yarn-${{ runner.os }}-
-
-      - run: yarn install --immutable
+      - uses: ./.github/actions/setup
       - run: yarn npm audit --all --recursive
       - run: yarn lint
       - run: yarn typecheck
@@ -46,3 +29,43 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report/
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: yarn build
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: us-east-2
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+
+      - name: Upload assets
+        run: aws s3 sync dist/assets "s3://$SITE_BUCKET/assets" --cache-control "public, max-age=31536000, immutable"
+
+      - name: Upload the page
+        run: aws s3 cp dist/index.html "s3://$SITE_BUCKET/index.html" --cache-control "no-cache"
+
+      - name: Refresh CloudFront
+        run: |
+          invalidation=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths / /index.html --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$invalidation"
+
+      - name: Remove old assets
+        run: aws s3 sync dist/assets "s3://$SITE_BUCKET/assets" --delete
+
+      - name: Check the live page
+        run: curl -fsS https://whatsidearethedumpsterson.com/ | grep -q "$(basename dist/assets/index-*.js)"
