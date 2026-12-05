@@ -17,6 +17,7 @@ describe('hoursFor', () => {
     ['Sunday 23:59', '2026-12-13T23:59:00-05:00', 'Done for this week. Next Wednesday they’re on the WEST side.'],
     ['a WEST week’s Saturday', '2026-12-19T12:00:00-05:00', 'Done for this week. Next Wednesday they’re on the EAST side.'],
     ['a summer Wednesday 7:59 EDT', '2027-06-30T07:59:00-04:00', 'Opens today at 8 AM.'],
+    ['the Sunday night before clocks spring forward', '2027-03-07T23:30:00-05:00', 'Done for this week. Next Wednesday they’re on the WEST side.'],
   ])('on %s says the dumpsters’ hours', (_, instant, expected) => {
     expect(hoursFor(new Date(instant))).toBe(expected)
   })

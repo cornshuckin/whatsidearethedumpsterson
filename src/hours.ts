@@ -1,13 +1,12 @@
 import { easternDay, easternMinutes, isoDateFromEpochDay, mondayOf } from './eastern'
 import { holidaysIn, themeFor } from './holidays'
-import { sideFor } from './side'
+import { otherSide, sideFor } from './side'
 
 const closingTime = 14 * 60 + 30
 const friday = 4
 const openingTime = 8 * 60
 const thursday = 3
 const wednesday = 2
-const weekMs = 7 * 24 * 60 * 60 * 1000
 
 export function hoursFor(instant: Date): string {
   const day = easternDay(instant)
@@ -15,7 +14,7 @@ export function hoursFor(instant: Date): string {
   const minutes = easternMinutes(instant)
 
   if (weekday > friday || (weekday === friday && minutes >= closingTime)) {
-    return `Done for this week. Next Wednesday they’re on the ${sideFor(new Date(instant.getTime() + weekMs))} side.`
+    return `Done for this week. Next Wednesday they’re on the ${otherSide(sideFor(instant))} side.`
   }
 
   const status =
