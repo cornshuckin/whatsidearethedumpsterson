@@ -26,4 +26,4 @@ yarn playwright install chromium
 
 TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet.
 
-Merging to `main` deploys the site to AWS from GitHub Actions through OIDC, with no stored keys. The deploy reads three repository variables, `AWS_DEPLOY_ROLE_ARN`, `CLOUDFRONT_DISTRIBUTION_ID` and `SITE_BUCKET`, none of them secret. The infrastructure is managed outside this repo.
+Merging to `main` deploys the site to AWS from GitHub Actions through OIDC, with no stored keys. The deploy reads the repository variables `CLOUDFRONT_DISTRIBUTION_ID` and `SITE_BUCKET`, and the role ARN from the repository secret `AWS_DEPLOY_ROLE_ARN`. The ARN isn't a credential; keeping it a secret masks the account ID in public logs. Every action is pinned to a commit, and Dependabot proposes updates weekly. The infrastructure is managed outside this repo.
