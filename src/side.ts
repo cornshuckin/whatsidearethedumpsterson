@@ -8,6 +8,9 @@ export function otherSide(side: Side): Side {
 }
 
 export function sideFor(instant: Date): Side {
-  const weeks = Math.floor((easternDay(instant) - epochDay(anchorWeek.monday)) / 7)
-  return weeks % 2 === 0 ? anchorWeek.side : otherSide(anchorWeek.side)
+  return weekNumber(instant) % 2 === 0 ? anchorWeek.side : otherSide(anchorWeek.side)
+}
+
+export function weekNumber(instant: Date): number {
+  return Math.floor((easternDay(instant) - epochDay(anchorWeek.monday)) / 7)
 }
