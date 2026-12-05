@@ -8,7 +8,10 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   verify:
@@ -39,6 +42,7 @@ jobs:
       - run: yarn test
       - run: yarn playwright install --with-deps chromium
       - run: yarn e2e
+      - run: yarn build
 
       - name: Upload Playwright report
         if: failure()
@@ -46,3 +50,54 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report/
+
+      - name: Upload the site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          retention-days: 7
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      SITE: https://whatsidearethedumpsterson.com
+      SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: us-east-2
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+
+      - name: Upload assets
+        run: aws s3 sync dist/assets "s3://$SITE_BUCKET/assets" --cache-control "public, max-age=31536000, immutable"
+
+      - name: Upload the page
+        run: aws s3 cp dist/index.html "s3://$SITE_BUCKET/index.html" --cache-control "no-cache"
+
+      - name: Refresh CloudFront
+        run: |
+          invalidation=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths / /index.html --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$invalidation"
+
+      - name: Remove old assets
+        run: aws s3 sync dist/assets "s3://$SITE_BUCKET/assets" --delete
+
+      - name: Check the live site serves this build
+        run: |
+          curl -fsS "$SITE/" | cmp - dist/index.html
+          for asset in dist/assets/*; do
+            curl -fsS -o /dev/null "$SITE/assets/$(basename "$asset")"
+          done
