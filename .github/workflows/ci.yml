@@ -19,23 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version-file: .tool-versions
-
-      - name: Enable Yarn
-        run: |
-          npm install -g corepack@latest
-          corepack enable
-
-      - name: Cache Yarn artifacts
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: ~/.yarn/berry/cache
-          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
-          restore-keys: yarn-${{ runner.os }}-
-
-      - run: yarn install --immutable
+      - uses: ./.github/actions/setup
       - run: yarn npm audit --all --recursive
       - run: yarn lint
       - run: yarn typecheck

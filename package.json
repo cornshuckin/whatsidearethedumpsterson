@@ -9,6 +9,7 @@
     "e2e": "playwright test",
     "lint": "eslint .",
     "preview": "vite preview",
+    "side-check": "playwright test -c playwright.side-check.config.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

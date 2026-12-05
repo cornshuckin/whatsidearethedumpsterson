@@ -1,0 +1,26 @@
+name: Set up
+description: Node from .tool-versions, Yarn through Corepack, and the cached install.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      with:
+        node-version-file: .tool-versions
+
+    - name: Enable Yarn
+      shell: bash
+      run: |
+        npm install -g corepack@latest
+        corepack enable
+
+    - name: Cache Yarn artifacts
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      with:
+        path: ~/.yarn/berry/cache
+        key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+        restore-keys: yarn-${{ runner.os }}-
+
+    - name: Install
+      shell: bash
+      run: yarn install --immutable

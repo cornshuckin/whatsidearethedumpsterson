@@ -1,0 +1,32 @@
+name: Side check
+
+on:
+  schedule:
+    - cron: '0 12 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/setup
+      - run: yarn side-check
+
+      - name: Raise the mismatch as an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create side-check --color BFD4F2 --description "The weekly radio-site check failed" --force
+          open=$(gh issue list --label side-check --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "The side check failed again: $RUN"
+          else
+            gh issue create --label side-check --title "The radio site and the page disagree about this week's side" --body "The weekly side check failed. The run log says whether the radio named the other side, posted dates for another week, or had no notice: $RUN"
+          fi

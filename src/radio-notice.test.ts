@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+
+import { checkNotice } from './radio-notice'
+
+const radioPage = (notice: string) => `<div class="et_pb_code_inner"><div class="scrolling-text">
+  <div class="scrolling-inner">
+    ${notice}
+  </div>
+</div>`
+const fridayOfTheNovember30Week = new Date('2026-12-04T12:00:00-05:00')
+const wednesdayOfTheNovember30Week = new Date('2026-12-02T07:00:00-05:00')
+
+describe('checkNotice', () => {
+  it('agrees when the radio names the side the page computes for this week', () => {
+    const page = radioPage('Carter County clean up dumpsters will be open on the WEST END of Carter County this week m(12/2 - 12/4), 8:00 AM until 2:30 PM')
+    expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ side: 'WEST', status: 'agrees' })
+    expect(checkNotice(page, fridayOfTheNovember30Week)).toEqual({ side: 'WEST', status: 'agrees' })
+  })
+
+  it('reports a disagreement when the radio names the other side', () => {
+    const page = radioPage('Carter County clean up dumpsters will be open on the EAST END of Carter County this week (12/2 - 12/4), 8:00 AM until 2:30 PM')
+    expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ page: 'WEST', radio: 'EAST', status: 'disagrees' })
+  })
+
+  it('reports a stale notice when its dates are not in this week', () => {
+    const page = radioPage('Carter County clean up dumpsters will be open on the EAST END of Carter County this week (11/25 - 11/27), 8:00 AM until 2:30 PM')
+    expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ dates: '11/25 - 11/27', status: 'stale' })
+  })
+
+  it('reports a missing notice when the page has none', () => {
+    expect(checkNotice(radioPage('Saul Goodman & Associates: better call today'), wednesdayOfTheNovember30Week)).toEqual({ status: 'missing' })
+  })
+
+  it('reads a notice for the week that crosses New Year', () => {
+    const page = radioPage('Carter County clean up dumpsters will be open on the WEST END of Carter County this week (12/30 - 1/1), 8:00 AM until 2:30 PM')
+    expect(checkNotice(page, new Date('2026-12-30T07:00:00-05:00'))).toEqual({ side: 'WEST', status: 'agrees' })
+  })
+})
