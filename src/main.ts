@@ -2,6 +2,7 @@ import '@fontsource/bowlby-one'
 
 import './style.css'
 import { type Holiday, themeFor } from './holidays'
+import { hoursFor } from './hours'
 import { type Side, sideFor } from './side'
 
 interface Theme {
@@ -41,6 +42,7 @@ function showThisWeek() {
   root.dataset.week = side
 
   const texts: [string, string][] = [
+    ['[data-hours]', hoursFor(now)],
     ['[data-label]', theme?.label ?? ''],
     ['[data-note]', theme?.pun ?? plainNote],
     ['[data-side]', side],

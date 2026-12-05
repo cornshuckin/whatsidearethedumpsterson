@@ -84,6 +84,29 @@ for (const [name, week] of [
   })
 }
 
+for (const [moment, at, hours] of [
+  ['Wednesday 7:59', '2026-12-09T07:59:00-05:00', 'Opens today at 8 AM.'],
+  ['Wednesday 8:00', '2026-12-09T08:00:00-05:00', 'Open now until 2:30 PM.'],
+  ['Wednesday 2:29 PM', '2026-12-09T14:29:00-05:00', 'Open now until 2:30 PM.'],
+  ['Wednesday 2:30 PM', '2026-12-09T14:30:00-05:00', 'Opens tomorrow at 8 AM.'],
+  ['Saturday', '2026-12-12T12:00:00-05:00', 'Done for this week. Next Wednesday they’re on the WEST side.'],
+  ['Monday', '2026-12-14T12:00:00-05:00', 'Opens Wednesday at 8 AM.'],
+  ['Tuesday', '2026-12-15T12:00:00-05:00', 'Opens Wednesday at 8 AM.'],
+  ['Christmas week', '2026-12-23T10:00:00-05:00', 'Open now until 2:30 PM. May close for the holiday.'],
+] as const) {
+  test(`says when the dumpsters are open on ${moment}`, async ({ homePage }) => {
+    await homePage.goto(new Date(at))
+    await expect(homePage.hours(hours)).toBeVisible()
+  })
+}
+
+test('updates the hours when 2:30 PM passes in an open tab', async ({ homePage }) => {
+  await homePage.goto(new Date('2026-12-09T14:29:30-05:00'))
+  await expect(homePage.hours('Open now until 2:30 PM.')).toBeVisible()
+  await homePage.leaveOpenFor(90_000)
+  await expect(homePage.hours('Opens tomorrow at 8 AM.')).toBeVisible()
+})
+
 test.describe('with JavaScript off', () => {
   test.use({ javaScriptEnabled: false })
 
