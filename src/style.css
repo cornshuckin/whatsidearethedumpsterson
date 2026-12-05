@@ -197,6 +197,18 @@ html[data-theme='plain'] .icon {
   display: none;
 }
 
+html[data-theme='plain'][data-week='EAST'] {
+  --accent: #d2122e;
+  --background: #16244a;
+  --ink: #ffffff;
+}
+
+html[data-theme='plain'][data-week='WEST'] {
+  --accent: #b9c2c2;
+  --background: #7a1f3d;
+  --ink: #ffffff;
+}
+
 .lead {
   font-size: 17px;
   font-weight: 800;
