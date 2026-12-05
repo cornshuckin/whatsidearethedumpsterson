@@ -58,6 +58,22 @@ test('shows the West Carter logo during a plain WEST week', async ({ homePage })
   await expect(homePage.logo('East Carter')).toBeHidden()
 })
 
+test('colours a plain EAST week in East Carter navy', async ({ homePage }) => {
+  await homePage.goto(eastWeek)
+  await expect.poll(() => homePage.background()).toBe('rgb(22, 36, 74)')
+})
+
+test('colours a plain WEST week in West Carter maroon', async ({ homePage }) => {
+  await homePage.goto(westWeek)
+  await expect.poll(() => homePage.background()).toBe('rgb(122, 31, 61)')
+})
+
+test('keeps the holiday colours in a theme week', async ({ homePage }) => {
+  await homePage.goto(themeWeeks[0].at)
+  await expect(homePage.theme(themeWeeks[0].theme)).toBeVisible()
+  await expect.poll(() => homePage.background()).toBe('rgb(142, 27, 27)')
+})
+
 test('shows no school logo in a theme week', async ({ homePage }) => {
   await homePage.goto(themeWeeks[0].at)
   await expect(homePage.theme(themeWeeks[0].theme)).toBeVisible()

@@ -13,6 +13,10 @@ export class HomePage {
     this.themeHeading = page.getByRole('heading', { level: 2 })
   }
 
+  async background(): Promise<string> {
+    return this.page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  }
+
   async goto(at: Date) {
     await this.page.clock.install({ time: at })
     await this.open()
