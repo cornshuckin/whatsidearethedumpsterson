@@ -74,6 +74,11 @@ test('keeps the holiday colours in a theme week', async ({ homePage }) => {
   await expect.poll(() => homePage.background()).toBe('rgb(142, 27, 27)')
 })
 
+test('shows the week’s quip in a plain week', async ({ homePage }) => {
+  await homePage.goto(eastWeek)
+  await expect(homePage.says('Your trunk called. It wants its space back.')).toBeVisible()
+})
+
 test('shows no school logo in a theme week', async ({ homePage }) => {
   await homePage.goto(themeWeeks[0].at)
   await expect(homePage.theme(themeWeeks[0].theme)).toBeVisible()
@@ -112,15 +117,15 @@ for (const [moment, at, hours] of [
 ] as const) {
   test(`says when the dumpsters are open on ${moment}`, async ({ homePage }) => {
     await homePage.goto(new Date(at))
-    await expect(homePage.hours(hours)).toBeVisible()
+    await expect(homePage.says(hours)).toBeVisible()
   })
 }
 
 test('updates the hours when 2:30 PM passes in an open tab', async ({ homePage }) => {
   await homePage.goto(new Date('2026-12-09T14:29:30-05:00'))
-  await expect(homePage.hours('Open now until 2:30 PM.')).toBeVisible()
+  await expect(homePage.says('Open now until 2:30 PM.')).toBeVisible()
   await homePage.leaveOpenFor(90_000)
-  await expect(homePage.hours('Opens tomorrow at 8 AM.')).toBeVisible()
+  await expect(homePage.says('Opens tomorrow at 8 AM.')).toBeVisible()
 })
 
 test.describe('with JavaScript off', () => {

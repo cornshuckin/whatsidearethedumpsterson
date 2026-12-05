@@ -3,6 +3,7 @@ import '@fontsource/bowlby-one'
 import './style.css'
 import { type Holiday, themeFor } from './holidays'
 import { hoursFor } from './hours'
+import { quipFor } from './quips'
 import { type Side, sideFor } from './side'
 
 interface Theme {
@@ -10,7 +11,6 @@ interface Theme {
   pun: string
 }
 
-const plainNote = 'Flips every Monday.'
 const recheckEvery = 60_000
 const themes: Record<Holiday, Theme> = {
   christmas: { label: 'Christmas week', pun: 'All that wrapping paper has to go somewhere.' },
@@ -44,7 +44,7 @@ function showThisWeek() {
   const texts: [string, string][] = [
     ['[data-hours]', hoursFor(now)],
     ['[data-label]', theme?.label ?? ''],
-    ['[data-note]', theme?.pun ?? plainNote],
+    ['[data-note]', theme?.pun ?? quipFor(now)],
     ['[data-side]', side],
     ['[data-town]', towns[side]],
   ]
