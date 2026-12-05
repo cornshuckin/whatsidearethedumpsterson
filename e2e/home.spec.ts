@@ -1,25 +1,25 @@
 import { expect, test } from './fixtures.js'
 
-const eastWeek = new Date('2026-12-02T12:00:00-05:00')
-const lastMinuteOfEastWeek = new Date('2026-12-06T23:59:30-05:00')
-const westWeek = new Date('2026-12-09T12:00:00-05:00')
+const eastWeek = new Date('2026-12-09T12:00:00-05:00')
+const lastMinuteOfWestWeek = new Date('2026-12-06T23:59:30-05:00')
+const westWeek = new Date('2026-12-02T12:00:00-05:00')
 
 const themeWeeks = [
-  { at: new Date('2026-12-23T12:00:00-05:00'), side: 'WEST', theme: 'Christmas week', town: 'Olive Hill' },
-  { at: new Date('2026-12-30T12:00:00-05:00'), side: 'EAST', theme: 'New Year week', town: 'Grayson' },
-  { at: new Date('2027-01-20T12:00:00-05:00'), side: 'WEST', theme: 'MLK Day week', town: 'Olive Hill' },
-  { at: new Date('2027-02-10T12:00:00-05:00'), side: 'EAST', theme: 'Valentine’s week', town: 'Grayson' },
-  { at: new Date('2027-02-17T12:00:00-05:00'), side: 'WEST', theme: 'Presidents’ Day week', town: 'Olive Hill' },
-  { at: new Date('2027-03-17T12:00:00-04:00'), side: 'WEST', theme: 'St Patrick’s week', town: 'Olive Hill' },
-  { at: new Date('2027-05-05T12:00:00-04:00'), side: 'EAST', theme: 'Mother’s Day week', town: 'Grayson' },
-  { at: new Date('2027-06-02T12:00:00-04:00'), side: 'EAST', theme: 'Memorial Day week', town: 'Grayson' },
-  { at: new Date('2027-06-16T12:00:00-04:00'), side: 'EAST', theme: 'Father’s Day week', town: 'Grayson' },
-  { at: new Date('2027-06-30T12:00:00-04:00'), side: 'EAST', theme: 'Fourth of July week', town: 'Grayson' },
-  { at: new Date('2027-09-08T12:00:00-04:00'), side: 'EAST', theme: 'Labor Day week', town: 'Grayson' },
-  { at: new Date('2027-11-10T12:00:00-05:00'), side: 'WEST', theme: 'Veterans Day week', town: 'Olive Hill' },
-  { at: new Date('2027-11-24T12:00:00-05:00'), side: 'WEST', theme: 'Thanksgiving week', town: 'Olive Hill' },
-  { at: new Date('2028-04-12T12:00:00-04:00'), side: 'WEST', theme: 'Easter week', town: 'Olive Hill' },
-  { at: new Date('2028-11-01T12:00:00-04:00'), side: 'EAST', theme: 'Halloween week', town: 'Grayson' },
+  { at: new Date('2026-12-23T12:00:00-05:00'), side: 'EAST', theme: 'Christmas week', town: 'Grayson' },
+  { at: new Date('2026-12-30T12:00:00-05:00'), side: 'WEST', theme: 'New Year week', town: 'Olive Hill' },
+  { at: new Date('2027-01-20T12:00:00-05:00'), side: 'EAST', theme: 'MLK Day week', town: 'Grayson' },
+  { at: new Date('2027-02-10T12:00:00-05:00'), side: 'WEST', theme: 'Valentine’s week', town: 'Olive Hill' },
+  { at: new Date('2027-02-17T12:00:00-05:00'), side: 'EAST', theme: 'Presidents’ Day week', town: 'Grayson' },
+  { at: new Date('2027-03-17T12:00:00-04:00'), side: 'EAST', theme: 'St Patrick’s week', town: 'Grayson' },
+  { at: new Date('2027-05-05T12:00:00-04:00'), side: 'WEST', theme: 'Mother’s Day week', town: 'Olive Hill' },
+  { at: new Date('2027-06-02T12:00:00-04:00'), side: 'WEST', theme: 'Memorial Day week', town: 'Olive Hill' },
+  { at: new Date('2027-06-16T12:00:00-04:00'), side: 'WEST', theme: 'Father’s Day week', town: 'Olive Hill' },
+  { at: new Date('2027-06-30T12:00:00-04:00'), side: 'WEST', theme: 'Fourth of July week', town: 'Olive Hill' },
+  { at: new Date('2027-09-08T12:00:00-04:00'), side: 'WEST', theme: 'Labor Day week', town: 'Olive Hill' },
+  { at: new Date('2027-11-10T12:00:00-05:00'), side: 'EAST', theme: 'Veterans Day week', town: 'Grayson' },
+  { at: new Date('2027-11-24T12:00:00-05:00'), side: 'EAST', theme: 'Thanksgiving week', town: 'Grayson' },
+  { at: new Date('2028-04-12T12:00:00-04:00'), side: 'EAST', theme: 'Easter week', town: 'Grayson' },
+  { at: new Date('2028-11-01T12:00:00-04:00'), side: 'WEST', theme: 'Halloween week', town: 'Olive Hill' },
 ] as const
 
 test('is titled with the question it answers', async ({ homePage, page }) => {
@@ -40,10 +40,10 @@ test('shows WEST and Olive Hill during a WEST week', async ({ homePage }) => {
 })
 
 test('flips a tab left open past Monday 00:00 Eastern', async ({ homePage }) => {
-  await homePage.goto(lastMinuteOfEastWeek)
-  await expect(homePage.week('EAST', 'Grayson')).toBeVisible()
-  await homePage.leaveOpenFor(90_000)
+  await homePage.goto(lastMinuteOfWestWeek)
   await expect(homePage.week('WEST', 'Olive Hill')).toBeVisible()
+  await homePage.leaveOpenFor(90_000)
+  await expect(homePage.week('EAST', 'Grayson')).toBeVisible()
 })
 
 test('shows the East Carter logo during a plain EAST week', async ({ homePage }) => {
