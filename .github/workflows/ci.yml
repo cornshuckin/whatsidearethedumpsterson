@@ -10,18 +10,39 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+
+      - name: Enable Yarn
+        run: |
+          npm install -g corepack@latest
+          corepack enable
+
+      - name: Cache Yarn artifacts
+        uses: actions/cache@v6
+        with:
+          path: ~/.yarn/berry/cache
+          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: yarn-${{ runner.os }}-
+
+      - run: yarn install --immutable
       - run: yarn npm audit --all --recursive
       - run: yarn lint
       - run: yarn typecheck
       - run: yarn test
       - run: yarn playwright install --with-deps chromium
       - run: yarn e2e
+      - run: yarn build
 
       - name: Upload Playwright report
         if: failure()
@@ -30,23 +51,30 @@ jobs:
           name: playwright-report
           path: playwright-report/
 
+      - name: Upload the site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          retention-days: 7
+
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: verify
     runs-on: ubuntu-latest
-    concurrency:
-      group: deploy
-      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
     env:
-      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      SITE: https://whatsidearethedumpsterson.com
       SITE_BUCKET: ${{ vars.SITE_BUCKET }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-      - run: yarn build
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:
@@ -61,11 +89,15 @@ jobs:
 
       - name: Refresh CloudFront
         run: |
-          invalidation=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths / /index.html --query Invalidation.Id --output text)
-          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$invalidation"
+          invalidation=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths / /index.html --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$invalidation"
 
       - name: Remove old assets
         run: aws s3 sync dist/assets "s3://$SITE_BUCKET/assets" --delete
 
-      - name: Check the live page
-        run: curl -fsS https://whatsidearethedumpsterson.com/ | grep -q "$(basename dist/assets/index-*.js)"
+      - name: Check the live site serves this build
+        run: |
+          curl -fsS "$SITE/" | cmp - dist/index.html
+          for asset in dist/assets/*; do
+            curl -fsS -o /dev/null "$SITE/assets/$(basename "$asset")"
+          done
