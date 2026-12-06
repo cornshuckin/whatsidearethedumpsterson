@@ -6,8 +6,13 @@ export class HomePage {
   readonly heading: Locator
   readonly needsJavaScript: Locator
   readonly themeHeading: Locator
+  private readonly logoDownloads: string[] = []
 
   constructor(private readonly page: Page) {
+    page.on('request', (request) => {
+      const logo = /\/assets\/(east|west)-carter-[\w-]+\.webp$/.exec(request.url())
+      if (logo?.[1]) this.logoDownloads.push(logo[1])
+    })
     this.heading = page.getByRole('heading', { level: 1 })
     this.needsJavaScript = page.getByText('This page needs JavaScript to work out this week’s side.')
     this.themeHeading = page.getByRole('heading', { level: 2 })
@@ -15,6 +20,11 @@ export class HomePage {
 
   async background(): Promise<string> {
     return this.page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  }
+
+  async downloadedLogos(): Promise<string[]> {
+    await this.page.waitForLoadState('networkidle')
+    return [...this.logoDownloads].sort()
   }
 
   async goto(at: Date) {
