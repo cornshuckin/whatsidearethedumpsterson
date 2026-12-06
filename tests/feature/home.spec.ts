@@ -122,6 +122,17 @@ test('shows no school logo in a theme week', async ({ homePage }) => {
   await expect(homePage.logo('West Carter')).toBeHidden()
 })
 
+for (const { at, logos, week } of [
+  { at: eastWeek, logos: ['east'], week: 'a plain EAST week' },
+  { at: westWeek, logos: ['west'], week: 'a plain WEST week' },
+  { at: themeWeeks[0].at, logos: [], week: 'a theme week' },
+]) {
+  test(`downloads only the logo it shows in ${week}`, async ({ homePage }) => {
+    await homePage.goto(at)
+    expect(await homePage.downloadedLogos()).toEqual(logos)
+  })
+}
+
 for (const { at, side, theme, town } of themeWeeks) {
   test(`shows the ${theme} theme and keeps the side`, async ({ homePage }) => {
     await homePage.goto(at)
