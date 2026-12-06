@@ -10,6 +10,7 @@
     "feature": "playwright test",
     "lint": "eslint .",
     "preview": "vite preview",
+    "share-card": "playwright screenshot --viewport-size '1200, 630' --wait-for-timeout 1000 \"file://$PWD/utils/share-card.html\" public/share-card.png",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
