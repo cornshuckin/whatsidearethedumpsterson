@@ -4,13 +4,13 @@
   "type": "module",
   "packageManager": "yarn@4.18.0",
   "scripts": {
+    "art": "playwright screenshot --viewport-size '1200, 630' --wait-for-timeout 1000 \"file://$PWD/utils/share-card.html\" public/share-card.png && playwright screenshot --viewport-size '180, 180' --wait-for-timeout 1000 \"file://$PWD/utils/apple-touch-icon.html\" public/apple-touch-icon.png",
     "build": "vite build",
     "dev": "vite",
     "e2e": "playwright test -c playwright.e2e.config.ts",
     "feature": "playwright test",
     "lint": "eslint .",
     "preview": "vite preview",
-    "share-card": "playwright screenshot --viewport-size '1200, 630' --wait-for-timeout 1000 \"file://$PWD/utils/share-card.html\" public/share-card.png",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
