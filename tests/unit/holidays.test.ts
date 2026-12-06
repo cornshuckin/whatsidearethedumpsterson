@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { holidaysIn, themeFor, winningHoliday } from './holidays'
+import { holidaysIn, themeFor, winningHoliday } from '../../src/holidays'
 
 describe('holidaysIn', () => {
   it.each([2025, 2026, 2027])('puts the fixed-date holidays on their dates in %i', (year) => {

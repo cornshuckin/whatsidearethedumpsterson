@@ -11,5 +11,5 @@
     "types": ["node", "vite/client"],
     "verbatimModuleSyntax": true
   },
-  "include": ["e2e", "side-check", "src", "*.config.ts"]
+  "include": ["src", "tests", "*.config.ts"]
 }

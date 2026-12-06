@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { hoursFor } from './hours'
+import { hoursFor } from '../../src/hours'
 
 describe('hoursFor', () => {
   it.each([

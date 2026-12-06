@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 
-import type { Side } from '../../src/side'
+import type { Side } from '../../../src/side'
 
 export class HomePage {
   readonly heading: Locator
