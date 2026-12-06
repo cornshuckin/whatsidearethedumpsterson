@@ -26,6 +26,6 @@ yarn playwright install chromium
 | `yarn build` | Writes the static site to `dist/` |
 | `yarn art` | Renders the PNGs in `public/` (the link-preview card and the home-screen icon) from `utils/` and the trash can in `public/favicon.svg` |
 
-TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet.
+TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet. typescript-eslint 8.74 supports TypeScript up to 6.0, so `.github/dependabot.yml` lets through only TypeScript's patch updates. Remove that rule when typescript-eslint supports a newer TypeScript.
 
 Merging to `main` deploys the site to AWS from GitHub Actions through OIDC, with no stored keys. The deploy reads the repository variables `CLOUDFRONT_DISTRIBUTION_ID` and `SITE_BUCKET`, and the role ARN from the repository secret `AWS_DEPLOY_ROLE_ARN`. The ARN isn't a credential; keeping it a secret masks the account ID in public logs. Every action is pinned to a commit, and Dependabot proposes updates weekly. The infrastructure is managed outside this repo.
