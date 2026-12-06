@@ -4,7 +4,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? 'github' : 'list',
   retries: 1,
-  testDir: './tests/side-check',
+  testDir: './tests/e2e',
   use: {
     extraHTTPHeaders: { 'user-agent': 'whatsidearethedumpsterson side check (+https://whatsidearethedumpsterson.com)' },
   },
