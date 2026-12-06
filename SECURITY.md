@@ -15,8 +15,8 @@ Please report it privately through GitHub: **Security → Report a vulnerability
 
 **The server** keeps one log line per request for 90 days, so the owner can count visits. Each line holds:
 - the date and time;
-- the page requested;
+- the request method and page, without any query string;
 - the response status;
 - your browser's user-agent string.
 
-It doesn't record your IP address, and nothing ties one visit to another.
+It doesn't record your IP address or the page you came from, and the site sets no cookies, so a log line can't be linked to you.
