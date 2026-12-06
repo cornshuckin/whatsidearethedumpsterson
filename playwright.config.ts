@@ -9,7 +9,7 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
   reporter: process.env.CI ? 'github' : 'list',
-  testDir: './e2e',
+  testDir: './tests/e2e',
   use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
     command: `yarn build && yarn preview --port ${PORT} --strictPort`,
