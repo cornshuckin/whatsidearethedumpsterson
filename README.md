@@ -20,8 +20,9 @@ yarn playwright install chromium
 | `yarn dev` | Serves the page locally with hot reload |
 | `yarn lint` | ESLint, including alphabetical ordering |
 | `yarn typecheck` | `tsc --noEmit` |
-| `yarn test` | Unit tests (Vitest) |
-| `yarn e2e` | Builds, serves and checks the page in desktop and phone Chrome (Playwright) |
+| `yarn test` | Unit tests (Vitest, `tests/unit`) |
+| `yarn feature` | Builds, serves and checks the page in desktop and phone Chrome (Playwright, `tests/feature`) |
+| `yarn e2e` | Checks the live radio site's notice against this week's side (Playwright, `tests/e2e`; CI runs it weekly) |
 | `yarn build` | Writes the static site to `dist/` |
 
 TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet.

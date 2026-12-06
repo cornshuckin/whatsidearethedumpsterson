@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { checkNotice } from './radio-notice'
+import { checkNotice } from '../../src/radio-notice'
 
 const fridayOfTheNovember30Week = new Date('2026-12-04T12:00:00-05:00')
 const radioPage = (notice: string) => `<div class="et_pb_code_inner"><div class="scrolling-text">

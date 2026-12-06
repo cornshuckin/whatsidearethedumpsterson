@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { sideFor } from './side'
+import { sideFor } from '../../src/side'
 
 describe('sideFor', () => {
   it('is WEST during the anchor week', () => {

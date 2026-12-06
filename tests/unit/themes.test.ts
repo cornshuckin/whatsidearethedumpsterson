@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-import { holidaysIn } from './holidays'
+import { holidaysIn } from '../../src/holidays'
 
-const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
-const styles = readFileSync(new URL('style.css', import.meta.url), 'utf8')
+const page = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+const styles = readFileSync(new URL('../../src/style.css', import.meta.url), 'utf8')
 
 describe('every holiday', () => {
   it.each(Object.keys(holidaysIn(2027)))('has colours and an icon for %s', (holiday) => {

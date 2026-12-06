@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { quipFor, quips } from './quips'
+import { quipFor, quips } from '../../src/quips'
 
 describe('quipFor', () => {
   it('gives the anchor week the first quip and the next week the second', () => {

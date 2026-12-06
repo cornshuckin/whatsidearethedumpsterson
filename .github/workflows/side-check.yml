@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: ./.github/actions/setup
-      - run: yarn side-check
+      - run: yarn e2e
 
       - name: Raise the mismatch as an issue
         if: failure()

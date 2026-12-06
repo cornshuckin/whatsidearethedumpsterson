@@ -25,7 +25,7 @@ jobs:
       - run: yarn typecheck
       - run: yarn test
       - run: yarn playwright install --with-deps chromium
-      - run: yarn e2e
+      - run: yarn feature
       - run: yarn build
 
       - name: Upload Playwright report
