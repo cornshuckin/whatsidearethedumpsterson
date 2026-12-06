@@ -2,6 +2,8 @@
 
 Which end of Carter County, KY has the dumpsters this week: **EAST** (Grayson) or **WEST** (Olive Hill).
 
+**Live at [whatsidearethedumpsterson.com](https://whatsidearethedumpsterson.com).**
+
 The side alternates every week, so the page works it out from one known week (see [ADR 0001](docs/adr/0001-compute-the-side-from-an-anchor-week.md)). Words are defined in [GLOSSARY.md](GLOSSARY.md); the v1 spec is [#1](https://github.com/cornshuckin/whatsidearethedumpsterson/issues/1).
 
 ## Run it
