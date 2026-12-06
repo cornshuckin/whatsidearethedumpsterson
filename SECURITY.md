@@ -19,4 +19,4 @@ Please report it privately through GitHub: **Security → Report a vulnerability
 - the response status;
 - your browser's user-agent string.
 
-It doesn't record your IP address or the page you came from, and the site sets no cookies, so a log line can't be linked to you.
+It doesn't record your IP address or the page you came from, and the site sets no cookies. A line's time and browser string together could still point to one device, which is one reason the logs are deleted after 90 days.
