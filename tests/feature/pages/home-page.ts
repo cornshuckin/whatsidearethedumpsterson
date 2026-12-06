@@ -30,12 +30,27 @@ export class HomePage {
     return this.page.getByRole('img', { name: `${school} High School logo` })
   }
 
+  meta(property: string): Locator {
+    return this.page.locator(`head meta[property="${property}"], head meta[name="${property}"]`)
+  }
+
   async open() {
     await this.page.goto('/')
   }
 
   says(text: string): Locator {
     return this.page.getByText(text, { exact: true })
+  }
+
+  async shareImage(): Promise<{ contentType: string; height: number; width: number }> {
+    const url = await this.meta('og:image').getAttribute('content')
+    const response = await this.page.request.get(new URL(url ?? '').pathname)
+    const png = await response.body()
+    return {
+      contentType: response.headers()['content-type'] ?? '',
+      height: png.readUInt32BE(20),
+      width: png.readUInt32BE(16),
+    }
   }
 
   theme(name: string): Locator {

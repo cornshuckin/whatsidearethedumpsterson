@@ -24,6 +24,7 @@ yarn playwright install chromium
 | `yarn feature` | Builds, serves and checks the page in desktop and phone Chrome (Playwright, `tests/feature`) |
 | `yarn e2e` | Checks the live radio site's notice against this week's side (Playwright, `tests/e2e`; CI runs it weekly) |
 | `yarn build` | Writes the static site to `dist/` |
+| `yarn share-card` | Renders the link-preview card `public/share-card.png` from `utils/share-card.html` |
 
 TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet.
 

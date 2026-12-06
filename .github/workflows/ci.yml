@@ -68,12 +68,15 @@ jobs:
       - name: Upload assets
         run: aws s3 sync dist/assets "s3://$SITE_BUCKET/assets" --cache-control "public, max-age=31536000, immutable"
 
+      - name: Upload top-level files
+        run: aws s3 sync dist "s3://$SITE_BUCKET" --exclude "assets/*" --exclude index.html --cache-control "public, max-age=86400"
+
       - name: Upload the page
         run: aws s3 cp dist/index.html "s3://$SITE_BUCKET/index.html" --cache-control "no-cache"
 
       - name: Refresh CloudFront
         run: |
-          invalidation=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths / /index.html --query Invalidation.Id --output text)
+          invalidation=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths / /index.html /share-card.png --query Invalidation.Id --output text)
           aws cloudfront wait invalidation-completed --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$invalidation"
 
       - name: Remove old assets
@@ -82,6 +85,6 @@ jobs:
       - name: Check the live site serves this build
         run: |
           curl -fsS "$SITE/" | cmp - dist/index.html
-          for asset in dist/assets/*; do
-            curl -fsS -o /dev/null "$SITE/assets/$(basename "$asset")"
+          for file in $(cd dist && find . -type f); do
+            curl -fsS -o /dev/null "$SITE/${file#./}"
           done
