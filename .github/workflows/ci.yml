@@ -76,7 +76,7 @@ jobs:
 
       - name: Refresh CloudFront
         run: |
-          invalidation=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths / /index.html /share-card.png --query Invalidation.Id --output text)
+          invalidation=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths / $(cd dist && find . -maxdepth 1 -type f | sed "s#^\.##") --query Invalidation.Id --output text)
           aws cloudfront wait invalidation-completed --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$invalidation"
 
       - name: Remove old assets

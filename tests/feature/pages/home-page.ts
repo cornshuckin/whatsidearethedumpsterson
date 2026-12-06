@@ -22,8 +22,23 @@ export class HomePage {
     await this.open()
   }
 
+  async image(path: string): Promise<{ contentType: string; height: number; width: number }> {
+    const response = await this.page.request.get(new URL(path, this.page.url()).pathname)
+    const body = await response.body()
+    const png = body.subarray(1, 4).toString() === 'PNG'
+    return {
+      contentType: response.headers()['content-type'] ?? '',
+      height: png ? body.readUInt32BE(20) : 0,
+      width: png ? body.readUInt32BE(16) : 0,
+    }
+  }
+
   async leaveOpenFor(milliseconds: number) {
     await this.page.clock.runFor(milliseconds)
+  }
+
+  link(rel: string): Locator {
+    return this.page.locator(`head link[rel="${rel}"]`)
   }
 
   logo(school: string): Locator {
@@ -40,17 +55,6 @@ export class HomePage {
 
   says(text: string): Locator {
     return this.page.getByText(text, { exact: true })
-  }
-
-  async shareImage(): Promise<{ contentType: string; height: number; width: number }> {
-    const url = await this.meta('og:image').getAttribute('content')
-    const response = await this.page.request.get(new URL(url ?? '').pathname)
-    const png = await response.body()
-    return {
-      contentType: response.headers()['content-type'] ?? '',
-      height: png.readUInt32BE(20),
-      width: png.readUInt32BE(16),
-    }
   }
 
   theme(name: string): Locator {
