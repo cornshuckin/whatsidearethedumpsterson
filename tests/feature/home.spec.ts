@@ -4,6 +4,18 @@ const eastWeek = new Date('2026-12-09T12:00:00-05:00')
 const lastMinuteOfWestWeek = new Date('2026-12-06T23:59:30-05:00')
 const westWeek = new Date('2026-12-02T12:00:00-05:00')
 
+const shareCard = {
+  'og:description': 'Which end of Carter County, KY has the public dumpsters this week: east (Grayson) or west (Olive Hill).',
+  'og:image': 'https://whatsidearethedumpsterson.com/share-card.png',
+  'og:image:alt': 'An orange trash can beside the words: What side are the dumpsters on? Carter County, KY',
+  'og:image:height': '630',
+  'og:image:width': '1200',
+  'og:title': 'What side are the dumpsters on?',
+  'og:type': 'website',
+  'og:url': 'https://whatsidearethedumpsterson.com/',
+  'twitter:card': 'summary_large_image',
+}
+
 const themeWeeks = [
   { at: new Date('2026-12-23T12:00:00-05:00'), side: 'EAST', theme: 'Christmas week', town: 'Grayson' },
   { at: new Date('2026-12-30T12:00:00-05:00'), side: 'WEST', theme: 'New Year week', town: 'Olive Hill' },
@@ -25,6 +37,18 @@ const themeWeeks = [
 test('is titled with the question it answers', async ({ homePage, page }) => {
   await homePage.goto(eastWeek)
   await expect(page).toHaveTitle('What side are the dumpsters on?')
+})
+
+test('tells link previews to show the trash-can share card', async ({ homePage }) => {
+  await homePage.open()
+  for (const [property, content] of Object.entries(shareCard)) {
+    await expect(homePage.meta(property)).toHaveAttribute('content', content)
+  }
+})
+
+test('serves the share card as a 1200×630 PNG', async ({ homePage }) => {
+  await homePage.open()
+  expect(await homePage.shareImage()).toEqual({ contentType: 'image/png', height: 630, width: 1200 })
 })
 
 test('shows EAST and Grayson during an EAST week', async ({ homePage }) => {
