@@ -48,7 +48,19 @@ test('tells link previews to show the trash-can share card', async ({ homePage }
 
 test('serves the share card as a 1200×630 PNG', async ({ homePage }) => {
   await homePage.open()
-  expect(await homePage.shareImage()).toEqual({ contentType: 'image/png', height: 630, width: 1200 })
+  expect(await homePage.image(shareCard['og:image'])).toEqual({ contentType: 'image/png', height: 630, width: 1200 })
+})
+
+test('shows a trash-can icon in the browser tab', async ({ homePage }) => {
+  await homePage.open()
+  await expect(homePage.link('icon')).toHaveAttribute('href', '/favicon.svg')
+  expect(await homePage.image('/favicon.svg')).toMatchObject({ contentType: 'image/svg+xml' })
+})
+
+test('offers a 180×180 home-screen icon', async ({ homePage }) => {
+  await homePage.open()
+  await expect(homePage.link('apple-touch-icon')).toHaveAttribute('href', '/apple-touch-icon.png')
+  expect(await homePage.image('/apple-touch-icon.png')).toEqual({ contentType: 'image/png', height: 180, width: 180 })
 })
 
 test('shows EAST and Grayson during an EAST week', async ({ homePage }) => {
