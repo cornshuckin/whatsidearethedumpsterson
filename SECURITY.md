@@ -11,4 +11,12 @@ Please report it privately through GitHub: **Security → Report a vulnerability
 
 ## What the site does with your data
 
-Nothing. The page stores no cookies, makes no requests to other sites, and runs no analytics. It works out the side in your browser.
+**The page** stores no cookies, makes no requests to other sites, and runs no analytics scripts. It works out the side in your browser.
+
+**The server** keeps one log line per request for 90 days, so the owner can count visits. Each line holds:
+- the date and time;
+- the request method and page, without any query string;
+- the response status;
+- your browser's user-agent string.
+
+It doesn't record your IP address or the page you came from, and the site sets no cookies. A line's time and browser string together could still point to one device, which is one reason the logs are deleted after 90 days.
