@@ -11,4 +11,12 @@ Please report it privately through GitHub: **Security → Report a vulnerability
 
 ## What the site does with your data
 
-Nothing. The page stores no cookies, makes no requests to other sites, and runs no analytics. It works out the side in your browser.
+**The page** stores no cookies, makes no requests to other sites, and runs no analytics scripts. It works out the side in your browser.
+
+**The server** keeps one log line per request for 90 days, so the owner can count visits. Each line holds:
+- the date and time;
+- the page requested;
+- the response status;
+- your browser's user-agent string.
+
+It doesn't record your IP address, and nothing ties one visit to another.
