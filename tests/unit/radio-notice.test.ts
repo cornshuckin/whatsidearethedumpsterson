@@ -27,6 +27,16 @@ describe('checkNotice', () => {
     expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ dates: '11/25 - 11/27', status: 'stale' })
   })
 
+  it('reads a notice whose date range has typos after the start date', () => {
+    const page = radioPage('Carter County clean up dumpsters will be open on the EAST END of Carter County this week (12/9 -- 1`2/11), 8:00 AM until 2:30 PM')
+    expect(checkNotice(page, new Date('2026-12-09T21:44:00-05:00'))).toEqual({ side: 'EAST', status: 'agrees' })
+  })
+
+  it('reports a stale notice with its dates as written', () => {
+    const page = radioPage('Carter County clean up dumpsters will be open on the EAST END of Carter County this week (11/25 -- 1`1/27), 8:00 AM until 2:30 PM')
+    expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ dates: '11/25 -- 1`1/27', status: 'stale' })
+  })
+
   it('reports a missing notice when the page has none', () => {
     expect(checkNotice(radioPage('Saul Goodman & Associates: better call today'), wednesdayOfTheNovember30Week)).toEqual({ status: 'missing' })
   })
