@@ -11,8 +11,7 @@ const notice =
   /clean up dumpsters will be open on the (EAST|WEST) END of Carter County this week\D{0,6}\(((\d{1,2})\/(\d{1,2})[^)]*)\)/i
 
 export function checkNotice(html: string, now: Date): NoticeCheck {
-  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-  const [, end, dates, month, day] = notice.exec(text) ?? []
+  const [, end, dates, month, day] = notice.exec(pageText(html)) ?? []
   if (!end || !dates || !month || !day) return { status: 'missing' }
 
   const monday = mondayOf(easternDay(now))
@@ -24,4 +23,18 @@ export function checkNotice(html: string, now: Date): NoticeCheck {
   const radio = end.toUpperCase() as Side
   const page = sideFor(now)
   return radio === page ? { side: page, status: 'agrees' } : { page, radio, status: 'disagrees' }
+}
+
+export function noticeExcerpt(html: string): string {
+  const text = pageText(html)
+  const mention = text.search(/dumpster/i)
+  if (mention === -1) return 'The page never mentions dumpsters.'
+  return text.slice(Math.max(0, mention - 100), mention + 200).trim()
+}
+
+function pageText(html: string): string {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
 }
