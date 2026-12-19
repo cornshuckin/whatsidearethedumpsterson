@@ -57,7 +57,8 @@ describe('noticeExcerpt', () => {
   it('quotes at most 100 characters before the mention and 200 from it', () => {
     const before = 'Heisenberg'.repeat(20)
     const after = 'Pinkman'.repeat(40)
-    expect(noticeExcerpt(radioPage(`${before}dumpsters${after}`))).toBe(`${before.slice(-100)}dumpsters${after.slice(0, 191)}`)
+    const mention = 'dumpsters'
+    expect(noticeExcerpt(radioPage(`${before}${mention}${after}`))).toBe(`${before.slice(-100)}${mention}${after.slice(0, 200 - mention.length)}`)
   })
 
   it('leaves out styles and scripts beside the notice', () => {
