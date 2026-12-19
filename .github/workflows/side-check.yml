@@ -2,7 +2,7 @@ name: Side check
 
 on:
   schedule:
-    - cron: '0 12 * * 3'
+    - cron: '17 9 * * 3'
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,22 @@ jobs:
           gh label create side-check --color BFD4F2 --description "The weekly radio-site check failed" --force
           open=$(gh issue list --label side-check --state open --json number --jq '.[0].number')
           if [ -n "$open" ]; then
-            gh issue comment "$open" --body "The side check failed again: $RUN"
+            lead="The side check failed again: $RUN"
           else
-            gh issue create --label side-check --title "The weekly side check failed" --body "The run log says whether the radio named the other side, posted dates for another week, had no notice, or the check itself broke: $RUN"
+            lead="The run log says whether the radio named the other side, posted dates for another week, had no notice, or the check itself broke: $RUN"
+          fi
+          {
+            echo "$lead"
+            echo
+            echo 'What it read:'
+            echo
+            echo '~~~~~~~~~~text'
+            cat test-results/radio-notice.txt 2>/dev/null || echo 'The check failed before it read the page.'
+            echo
+            echo '~~~~~~~~~~'
+          } > body.md
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file body.md
+          else
+            gh issue create --label side-check --title "The weekly side check failed" --body-file body.md
           fi

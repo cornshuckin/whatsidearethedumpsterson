@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { checkNotice } from '../../src/radio-notice'
+import { checkNotice, noticeExcerpt } from '../../src/radio-notice'
 
 const fridayOfTheNovember30Week = new Date('2026-12-04T12:00:00-05:00')
 const radioPage = (notice: string) => `<div class="et_pb_code_inner"><div class="scrolling-text">
@@ -45,5 +45,28 @@ describe('checkNotice', () => {
     const page = radioPage('Carter County clean up dumpsters will be open on the WEST END of Carter County this week (12/30 - 1/1), 8:00 AM until 2:30 PM')
     expect(checkNotice(page, new Date('2026-12-30T07:00:00-05:00'))).toEqual({ side: 'WEST', status: 'agrees' })
     expect(checkNotice(page, new Date('2027-01-01T12:00:00-05:00'))).toEqual({ side: 'WEST', status: 'agrees' })
+  })
+})
+
+describe('noticeExcerpt', () => {
+  it('quotes the text around the first mention of dumpsters', () => {
+    const page = radioPage('Carter County clean up dumpsters will be open on the WEST END of Carter County this weak (12/16 - 12/18), 8:00 AM until 2:30 PM')
+    expect(noticeExcerpt(page)).toBe('Carter County clean up dumpsters will be open on the WEST END of Carter County this weak (12/16 - 12/18), 8:00 AM until 2:30 PM')
+  })
+
+  it('quotes at most 100 characters before the mention and 200 from it', () => {
+    const before = 'Heisenberg'.repeat(20)
+    const after = 'Pinkman'.repeat(40)
+    const mention = 'dumpsters'
+    expect(noticeExcerpt(radioPage(`${before}${mention}${after}`))).toBe(`${before.slice(-100)}${mention}${after.slice(0, 200 - mention.length)}`)
+  })
+
+  it('leaves out styles and scripts beside the notice', () => {
+    const page = radioPage('<style>.scrolling-inner { color: #000; }</style>Clean up dumpsters are on the EAST END<script>heisenberg()</script> this week')
+    expect(noticeExcerpt(page)).toBe('Clean up dumpsters are on the EAST END this week')
+  })
+
+  it('says so when the page never mentions dumpsters', () => {
+    expect(noticeExcerpt(radioPage('Saul Goodman & Associates: better call today'))).toBe('The page never mentions dumpsters.')
   })
 })
