@@ -7,6 +7,9 @@ export type NoticeCheck =
   | { side: Side; status: 'agrees' }
   | { status: 'missing' }
 
+const excerptAfter = 200
+const excerptBefore = 100
+
 const notice =
   /clean up dumpsters will be open on the (EAST|WEST) END of Carter County this week\D{0,6}\(((\d{1,2})\/(\d{1,2})[^)]*)\)/i
 
@@ -29,7 +32,7 @@ export function noticeExcerpt(html: string): string {
   const text = pageText(html)
   const mention = text.search(/dumpster/i)
   if (mention === -1) return 'The page never mentions dumpsters.'
-  return text.slice(Math.max(0, mention - 100), mention + 200).trim()
+  return text.slice(Math.max(0, mention - excerptBefore), mention + excerptAfter).trim()
 }
 
 function pageText(html: string): string {

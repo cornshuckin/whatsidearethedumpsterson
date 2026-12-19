@@ -25,20 +25,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          {
-            echo 'What it read:'
-            echo
-            echo '~~~text'
-            cat test-results/radio-notice.txt 2>/dev/null || echo 'The check failed before it read the page.'
-            echo
-            echo '~~~'
-          } > read.md
           gh label create side-check --color BFD4F2 --description "The weekly radio-site check failed" --force
           open=$(gh issue list --label side-check --state open --json number --jq '.[0].number')
           if [ -n "$open" ]; then
-            printf 'The side check failed again: %s\n\n' "$RUN" | cat - read.md > body.md
+            lead="The side check failed again: $RUN"
+          else
+            lead="The run log says whether the radio named the other side, posted dates for another week, had no notice, or the check itself broke: $RUN"
+          fi
+          {
+            echo "$lead"
+            echo
+            echo 'What it read:'
+            echo
+            echo '~~~~~~~~~~text'
+            cat test-results/radio-notice.txt 2>/dev/null || echo 'The check failed before it read the page.'
+            echo
+            echo '~~~~~~~~~~'
+          } > body.md
+          if [ -n "$open" ]; then
             gh issue comment "$open" --body-file body.md
           else
-            printf 'The run log says whether the radio named the other side, posted dates for another week, had no notice, or the check itself broke: %s\n\n' "$RUN" | cat - read.md > body.md
             gh issue create --label side-check --title "The weekly side check failed" --body-file body.md
           fi
