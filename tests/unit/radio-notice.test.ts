@@ -54,6 +54,12 @@ describe('noticeExcerpt', () => {
     expect(noticeExcerpt(page)).toBe('Carter County clean up dumpsters will be open on the WEST END of Carter County this weak (12/16 - 12/18), 8:00 AM until 2:30 PM')
   })
 
+  it('quotes at most 100 characters before the mention and 200 from it', () => {
+    const before = 'Heisenberg'.repeat(20)
+    const after = 'Pinkman'.repeat(40)
+    expect(noticeExcerpt(radioPage(`${before}dumpsters${after}`))).toBe(`${before.slice(-100)}dumpsters${after.slice(0, 191)}`)
+  })
+
   it('leaves out styles and scripts beside the notice', () => {
     const page = radioPage('<style>.scrolling-inner { color: #000; }</style>Clean up dumpsters are on the EAST END<script>heisenberg()</script> this week')
     expect(noticeExcerpt(page)).toBe('Clean up dumpsters are on the EAST END this week')
