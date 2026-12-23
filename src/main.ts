@@ -1,6 +1,7 @@
 import '@fontsource/bowlby-one'
 
 import './style.css'
+import { closureFor } from './closures'
 import { type Holiday, themeFor } from './holidays'
 import { hoursFor } from './hours'
 import { quipFor } from './quips'
@@ -33,19 +34,21 @@ const towns: Record<Side, string> = { EAST: 'Grayson', WEST: 'Olive Hill' }
 
 function showThisWeek() {
   const now = new Date()
+  const closure = closureFor(now)
   const side = sideFor(now)
   const holiday = themeFor(now)
   const theme = holiday ? themes[holiday] : undefined
 
   const root = document.documentElement
   root.dataset.theme = holiday ?? 'plain'
-  root.dataset.week = side
+  root.dataset.week = closure ? 'CLOSED' : side
 
   const texts: [string, string][] = [
-    ['[data-hours]', hoursFor(now)],
+    ['#lead', closure ? 'This week the dumpsters are' : 'This week the dumpsters are on the'],
+    ['[data-hours]', closure ? `Closed this week for ${closure}.` : hoursFor(now)],
     ['[data-label]', theme?.label ?? ''],
     ['[data-note]', theme?.pun ?? quipFor(now)],
-    ['[data-side]', side],
+    ['[data-side]', closure ? 'CLOSED' : side],
     ['[data-town]', towns[side]],
   ]
   for (const [selector, text] of texts) {
@@ -53,6 +56,7 @@ function showThisWeek() {
     if (element) element.textContent = text
   }
 
+  document.querySelector('h1')?.setAttribute('aria-labelledby', closure ? 'lead side' : 'lead side town')
   document.querySelector<HTMLElement>('[data-label]')?.toggleAttribute('hidden', !theme)
   document
     .querySelector('meta[name="theme-color"]')
