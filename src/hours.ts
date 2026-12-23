@@ -8,6 +8,10 @@ const openingTime = 8 * 60
 const thursday = 3
 const wednesday = 2
 
+export function beforeOpenDays(instant: Date): boolean {
+  return weekdayOf(instant) < wednesday
+}
+
 export function holidayOnAnOpenDay(instant: Date): boolean {
   const holiday = themeFor(instant)
   if (!holiday) return false
@@ -19,8 +23,7 @@ export function holidayOnAnOpenDay(instant: Date): boolean {
 }
 
 export function hoursFor(instant: Date): string {
-  const day = easternDay(instant)
-  const weekday = day - mondayOf(day)
+  const weekday = weekdayOf(instant)
   const minutes = easternMinutes(instant)
 
   if (weekday > friday || (weekday === friday && minutes >= closingTime)) {
@@ -28,7 +31,7 @@ export function hoursFor(instant: Date): string {
   }
 
   const status =
-    weekday < wednesday
+    beforeOpenDays(instant)
       ? 'Opens Wednesday at 8 AM.'
       : minutes < openingTime
         ? 'Opens today at 8 AM.'
@@ -36,4 +39,9 @@ export function hoursFor(instant: Date): string {
           ? 'Open now until 2:30 PM.'
           : 'Opens tomorrow at 8 AM.'
   return holidayOnAnOpenDay(instant) ? `${status} May close for the holiday.` : status
+}
+
+function weekdayOf(instant: Date): number {
+  const day = easternDay(instant)
+  return day - mondayOf(day)
 }

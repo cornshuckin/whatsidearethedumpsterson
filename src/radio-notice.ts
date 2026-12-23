@@ -1,5 +1,5 @@
 import { easternDay, isoDateFromEpochDay, mondayOf } from './eastern'
-import { holidayOnAnOpenDay } from './hours'
+import { beforeOpenDays, holidayOnAnOpenDay } from './hours'
 import { type Side, sideFor } from './side'
 
 export type NoticeCheck =
@@ -13,17 +13,15 @@ const closure = /clean up dumpsters will be CLOSED this week/i
 const excerptAfter = 200
 const excerptBefore = 100
 
-const wednesday = 2
-
 const notice =
   /clean up dumpsters will be open on the (EAST|WEST) END of Carter County this week\D{0,6}\(((\d{1,2})\/(\d{1,2})[^)]*)\)/i
 
 export function checkNotice(html: string, now: Date): NoticeCheck {
   const text = pageText(html)
-  if (closure.test(text)) return { pageWarns: holidayOnAnOpenDay(now), status: 'closed' }
-
   const [, end, dates, month, day] = notice.exec(text) ?? []
-  if (!end || !dates || !month || !day) return { status: 'missing' }
+  if (!end || !dates || !month || !day) {
+    return closure.test(text) ? { pageWarns: holidayOnAnOpenDay(now), status: 'closed' } : { status: 'missing' }
+  }
 
   const monday = mondayOf(easternDay(now))
   const daysThisWeek = Array.from({ length: 7 }, (_, offset) => isoDateFromEpochDay(monday + offset).slice(5))
@@ -40,8 +38,7 @@ export function needsAttention(check: NoticeCheck, now: Date): boolean {
   if (check.status === 'agrees') return false
   if (check.status === 'closed' && check.pageWarns) return false
   if (check.status === 'disagrees') return true
-  const day = easternDay(now)
-  return day - mondayOf(day) >= wednesday
+  return !beforeOpenDays(now)
 }
 
 export function noticeExcerpt(html: string): string {

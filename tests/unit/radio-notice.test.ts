@@ -44,6 +44,11 @@ describe('checkNotice', () => {
     expect(checkNotice(radioPage(closedForChristmas), wednesdayOfTheDecember21Week)).toEqual({ pageWarns: true, status: 'closed' })
   })
 
+  it('reads the side notice before a closure line on the same page', () => {
+    const page = radioPage(`${closedForChristmas}. Carter County clean up dumpsters will be open on the EAST END of Carter County this week (12/2 - 12/4)`)
+    expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ page: 'WEST', radio: 'EAST', status: 'disagrees' })
+  })
+
   it('reports a closure the page gives no warning for', () => {
     expect(checkNotice(radioPage(closedForChristmas), wednesdayOfTheNovember30Week)).toEqual({ pageWarns: false, status: 'closed' })
   })
@@ -86,6 +91,8 @@ describe('needsAttention', () => {
   it('needs none when the radio agrees or announces a closure the page warns about', () => {
     expect(needsAttention({ side: 'EAST', status: 'agrees' }, wednesdayOfTheDecember21Week)).toBe(false)
     expect(needsAttention({ pageWarns: true, status: 'closed' }, wednesdayOfTheDecember21Week)).toBe(false)
+    expect(needsAttention({ side: 'EAST', status: 'agrees' }, mondayOfTheDecember28Week)).toBe(false)
+    expect(needsAttention({ pageWarns: true, status: 'closed' }, mondayOfTheDecember28Week)).toBe(false)
   })
 
   it('needs attention from Wednesday when the notice is wrong, old, missing or an unwarned closure', () => {
