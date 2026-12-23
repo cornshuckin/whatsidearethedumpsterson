@@ -13,10 +13,25 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      monday: ${{ steps.anchor.outputs.monday }}
+      side: ${{ steps.anchor.outputs.side }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: ./.github/actions/setup
       - run: yarn e2e
+
+      - name: Note the anchor the radio implies
+        id: anchor
+        if: failure()
+        run: |
+          if [ -f test-results/anchor.json ]; then
+            monday=$(jq -r .monday test-results/anchor.json)
+            side=$(jq -r .side test-results/anchor.json)
+            [[ $monday =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && $side =~ ^(EAST|WEST)$ ]]
+            echo "monday=$monday" >> "$GITHUB_OUTPUT"
+            echo "side=$side" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Raise the mismatch as an issue
         if: failure()
@@ -46,4 +61,59 @@ jobs:
             gh issue comment "$open" --body-file body.md
           else
             gh issue create --label side-check --title "The weekly side check failed" --body-file body.md
+          fi
+
+  propose-anchor:
+    needs: check
+    if: failure() && needs.check.outputs.monday != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      BASE: ${{ github.event.repository.default_branch }}
+      BRANCH: anchor/${{ needs.check.outputs.monday }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      MONDAY: ${{ needs.check.outputs.monday }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SIDE: ${{ needs.check.outputs.side }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Open a PR that moves the anchor
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            echo "$BRANCH already exists, so this week's anchor PR is open or was already handled."
+            exit 0
+          fi
+          printf "import type { Side } from './side'\n\nexport const anchorWeek: { monday: string; side: Side } = { monday: '%s', side: '%s' }\n" "$MONDAY" "$SIDE" > src/anchor.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git commit -am "Move the anchor to the week of $MONDAY ($SIDE)"
+          git push origin "$BRANCH"
+          {
+            echo '## Why'
+            echo
+            echo "The radio's notice for the week of $MONDAY names $SIDE, but the page computes the other side, so the county has likely skipped or repeated a week. Every later week stays wrong until the anchor moves (ADR 0001)."
+            echo
+            echo '## What changed'
+            echo
+            echo "\`src/anchor.ts\`: the anchor is now the week of $MONDAY, $SIDE."
+            echo
+            echo '## Review'
+            echo
+            echo "Opened by the side check: $RUN. Before merging, read the notice quoted on the side-check issue. If the radio made a typo, close this PR and delete its branch instead."
+          } > pr.md
+          pr=$(gh pr create --base "$BASE" --head "$BRANCH" --title "Move the anchor to the week of $MONDAY ($SIDE)" --body-file pr.md)
+          gh workflow run CI --ref "$BRANCH"
+          issue=$(gh issue list --label side-check --state open --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Opened $pr to move the anchor to the week of $MONDAY ($SIDE). Read the notice quoted above, then merge it, or close it if the radio made a typo."
           fi

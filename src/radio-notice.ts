@@ -1,3 +1,5 @@
+import type { anchorWeek } from './anchor'
+
 import { easternDay, isoDateFromEpochDay, mondayOf } from './eastern'
 import { beforeOpenDays, holidayOnAnOpenDay } from './hours'
 import { type Side, sideFor } from './side'
@@ -45,6 +47,11 @@ export function noticeExcerpt(html: string): string {
   const mention = text.search(/dumpster/i)
   if (mention === -1) return 'The page never mentions dumpsters.'
   return text.slice(Math.max(0, mention - excerptBefore), mention + excerptAfter).trim()
+}
+
+export function proposedAnchor(check: NoticeCheck, now: Date): null | typeof anchorWeek {
+  if (check.status !== 'disagrees') return null
+  return { monday: isoDateFromEpochDay(mondayOf(easternDay(now))), side: check.radio }
 }
 
 function pageText(html: string): string {
