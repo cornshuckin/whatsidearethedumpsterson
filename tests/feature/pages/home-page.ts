@@ -3,6 +3,7 @@ import type { Locator, Page } from '@playwright/test'
 import type { Side } from '../../../src/side'
 
 export class HomePage {
+  readonly closed: Locator
   readonly heading: Locator
   readonly needsJavaScript: Locator
   readonly themeHeading: Locator
@@ -13,6 +14,7 @@ export class HomePage {
       const logo = /\/assets\/(east|west)-carter-[\w-]+\.webp$/.exec(request.url())
       if (logo?.[1]) this.logoDownloads.push(logo[1])
     })
+    this.closed = page.getByRole('heading', { level: 1, name: 'This week the dumpsters are CLOSED' })
     this.heading = page.getByRole('heading', { level: 1 })
     this.needsJavaScript = page.getByText('This page needs JavaScript to work out this week’s side.')
     this.themeHeading = page.getByRole('heading', { level: 2 })

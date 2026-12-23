@@ -279,6 +279,10 @@ html[data-theme='plain'][data-week='WEST'] {
   text-shadow: 6px 6px 0 var(--accent);
 }
 
+html[data-week='CLOSED'] .side {
+  font-size: clamp(48px, 19vw, 160px);
+}
+
 .town {
   font-size: 26px;
   font-weight: 800;
@@ -335,6 +339,8 @@ html[data-theme='plain'][data-week='WEST'] .logo-west {
 }
 
 html[data-week='EAST'] .arrow-west,
-html[data-week='WEST'] .arrow-east {
+html[data-week='WEST'] .arrow-east,
+html[data-week='CLOSED'] .arrow,
+html[data-week='CLOSED'] .town {
   display: none;
 }
