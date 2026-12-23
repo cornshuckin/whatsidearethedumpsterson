@@ -2,7 +2,7 @@ name: Side check
 
 on:
   schedule:
-    - cron: '17 9 * * 3'
+    - cron: '17 9 * * 1-3'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
           if [ -n "$open" ]; then
             lead="The side check failed again: $RUN"
           else
-            lead="The run log says whether the radio named the other side, posted dates for another week, had no notice, or the check itself broke: $RUN"
+            lead="The run log says whether the radio named the other side, posted dates for another week, had no notice, announced a closure the page does not warn about, or the check itself broke: $RUN"
           fi
           {
             echo "$lead"

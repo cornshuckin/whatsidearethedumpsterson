@@ -24,7 +24,7 @@ yarn playwright install chromium
 | `yarn typecheck` | `tsc --noEmit` |
 | `yarn test` | Unit tests (Vitest, `tests/unit`) |
 | `yarn feature` | Builds, serves and checks the page in desktop and phone Chrome (Playwright, `tests/feature`) |
-| `yarn e2e` | Checks the live radio site's notice against this week's side (Playwright, `tests/e2e`; CI runs it weekly) |
+| `yarn e2e` | Checks the live radio site's notice against this week's side (Playwright, `tests/e2e`; CI runs it Monday to Wednesday mornings) |
 | `yarn build` | Writes the static site to `dist/` |
 | `yarn art` | Renders the PNGs in `public/` (the link-preview card and the home-screen icon) from `utils/` and the trash can in `public/favicon.svg` |
 

@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
-import { checkNotice, noticeExcerpt } from '../../src/radio-notice'
+import { checkNotice, needsAttention, noticeExcerpt } from '../../src/radio-notice'
 
+const closedForChristmas = 'Carter County clean up dumpsters will be CLOSED this week due to Christmas'
 const fridayOfTheNovember30Week = new Date('2026-12-04T12:00:00-05:00')
+const mondayOfTheDecember28Week = new Date('2026-12-28T07:00:00-05:00')
 const radioPage = (notice: string) => `<div class="et_pb_code_inner"><div class="scrolling-text">
   <div class="scrolling-inner">
     ${notice}
   </div>
 </div>`
+const wednesdayOfTheDecember21Week = new Date('2026-12-23T07:00:00-05:00')
 const wednesdayOfTheNovember30Week = new Date('2026-12-02T07:00:00-05:00')
 
 describe('checkNotice', () => {
@@ -35,6 +38,24 @@ describe('checkNotice', () => {
   it('reports a stale notice with its dates as written', () => {
     const page = radioPage('Carter County clean up dumpsters will be open on the EAST END of Carter County this week (11/25 -- 1`1/27), 8:00 AM until 2:30 PM')
     expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ dates: '11/25 -- 1`1/27', status: 'stale' })
+  })
+
+  it('reports a closure the page already warns about', () => {
+    expect(checkNotice(radioPage(closedForChristmas), wednesdayOfTheDecember21Week)).toEqual({ pageWarns: true, status: 'closed' })
+  })
+
+  it('reads the side notice before a closure line on the same page', () => {
+    const page = radioPage(`${closedForChristmas}. Carter County clean up dumpsters will be open on the EAST END of Carter County this week (12/2 - 12/4)`)
+    expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ page: 'WEST', radio: 'EAST', status: 'disagrees' })
+  })
+
+  it('reports a closure when the side notice beside it is from another week', () => {
+    const page = radioPage(`${closedForChristmas}. Carter County clean up dumpsters will be open on the EAST END of Carter County this week (12/16 - 12/18)`)
+    expect(checkNotice(page, wednesdayOfTheDecember21Week)).toEqual({ pageWarns: true, status: 'closed' })
+  })
+
+  it('reports a closure the page gives no warning for', () => {
+    expect(checkNotice(radioPage(closedForChristmas), wednesdayOfTheNovember30Week)).toEqual({ pageWarns: false, status: 'closed' })
   })
 
   it('reports a missing notice when the page has none', () => {
@@ -68,5 +89,28 @@ describe('noticeExcerpt', () => {
 
   it('says so when the page never mentions dumpsters', () => {
     expect(noticeExcerpt(radioPage('Saul Goodman & Associates: better call today'))).toBe('The page never mentions dumpsters.')
+  })
+})
+
+describe('needsAttention', () => {
+  it('needs none when the radio agrees or announces a closure the page warns about', () => {
+    expect(needsAttention({ side: 'EAST', status: 'agrees' }, wednesdayOfTheDecember21Week)).toBe(false)
+    expect(needsAttention({ pageWarns: true, status: 'closed' }, wednesdayOfTheDecember21Week)).toBe(false)
+    expect(needsAttention({ side: 'EAST', status: 'agrees' }, mondayOfTheDecember28Week)).toBe(false)
+    expect(needsAttention({ pageWarns: true, status: 'closed' }, mondayOfTheDecember28Week)).toBe(false)
+  })
+
+  it('needs attention from Wednesday when the notice is wrong, old, missing or an unwarned closure', () => {
+    expect(needsAttention({ page: 'WEST', radio: 'EAST', status: 'disagrees' }, wednesdayOfTheNovember30Week)).toBe(true)
+    expect(needsAttention({ dates: '11/25 - 11/27', status: 'stale' }, wednesdayOfTheNovember30Week)).toBe(true)
+    expect(needsAttention({ status: 'missing' }, wednesdayOfTheNovember30Week)).toBe(true)
+    expect(needsAttention({ pageWarns: false, status: 'closed' }, wednesdayOfTheNovember30Week)).toBe(true)
+  })
+
+  it('waits until Wednesday unless this week\'s notice names the other side', () => {
+    expect(needsAttention({ page: 'WEST', radio: 'EAST', status: 'disagrees' }, mondayOfTheDecember28Week)).toBe(true)
+    expect(needsAttention({ dates: '12/23 - 12/25', status: 'stale' }, mondayOfTheDecember28Week)).toBe(false)
+    expect(needsAttention({ status: 'missing' }, mondayOfTheDecember28Week)).toBe(false)
+    expect(needsAttention({ pageWarns: false, status: 'closed' }, mondayOfTheDecember28Week)).toBe(false)
   })
 })
