@@ -112,8 +112,21 @@ jobs:
             echo "Opened by the side check: $RUN. Before merging, read the notice quoted on the side-check issue. If the radio made a typo, close this PR and delete its branch instead."
           } > pr.md
           pr=$(gh pr create --base "$BASE" --head "$BRANCH" --title "Move the anchor to the week of $MONDAY ($SIDE)" --body-file pr.md)
-          gh workflow run CI --ref "$BRANCH"
+          run=''
+          for attempt in 1 2 3 4 5 6; do
+            run=$(gh run list --branch "$BRANCH" --event pull_request --status action_required --json databaseId --jq '.[0].databaseId')
+            [ -n "$run" ] && break
+            sleep 10
+          done
+          ci='Its CI started on its own.'
+          if [ -n "$run" ]; then
+            if gh api -X POST "repos/$GH_REPO/actions/runs/$run/approve" > /dev/null; then
+              ci='I approved its CI run.'
+            else
+              ci='Its CI is waiting for approval on the PR.'
+            fi
+          fi
           issue=$(gh issue list --label side-check --state open --json number --jq '.[0].number')
           if [ -n "$issue" ]; then
-            gh issue comment "$issue" --body "Opened $pr to move the anchor to the week of $MONDAY ($SIDE). Read the notice quoted above, then merge it, or close it if the radio made a typo."
+            gh issue comment "$issue" --body "Opened $pr to move the anchor to the week of $MONDAY ($SIDE). $ci Read the notice quoted above, then merge it, or close it if the radio made a typo."
           fi
