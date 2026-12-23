@@ -12,7 +12,7 @@ export default defineConfig({
   testDir: './tests/feature',
   use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
-    command: `yarn build && yarn preview --port ${PORT} --strictPort`,
+    command: `yarn build --mode feature --outDir dist-feature && yarn preview --outDir dist-feature --port ${PORT} --strictPort`,
     port: PORT,
     reuseExistingServer: !process.env.CI,
   },

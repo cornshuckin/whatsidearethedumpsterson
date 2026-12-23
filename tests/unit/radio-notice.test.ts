@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { checkNotice, needsAttention, noticeExcerpt } from '../../src/radio-notice'
+import { checkNotice, needsAttention, noticeExcerpt, proposedAnchor } from '../../src/radio-notice'
 
 const closedForChristmas = 'Carter County clean up dumpsters will be CLOSED this week due to Christmas'
 const fridayOfTheNovember30Week = new Date('2026-12-04T12:00:00-05:00')
@@ -112,5 +112,19 @@ describe('needsAttention', () => {
     expect(needsAttention({ dates: '12/23 - 12/25', status: 'stale' }, mondayOfTheDecember28Week)).toBe(false)
     expect(needsAttention({ status: 'missing' }, mondayOfTheDecember28Week)).toBe(false)
     expect(needsAttention({ pageWarns: false, status: 'closed' }, mondayOfTheDecember28Week)).toBe(false)
+  })
+})
+
+describe('proposedAnchor', () => {
+  it('moves the anchor to this week and the radio\'s side when the radio names the other side', () => {
+    expect(proposedAnchor({ page: 'WEST', radio: 'EAST', status: 'disagrees' }, mondayOfTheDecember28Week)).toEqual({ monday: '2026-12-28', side: 'EAST' })
+    expect(proposedAnchor({ page: 'EAST', radio: 'WEST', status: 'disagrees' }, wednesdayOfTheDecember21Week)).toEqual({ monday: '2026-12-21', side: 'WEST' })
+  })
+
+  it('proposes nothing for any other result', () => {
+    expect(proposedAnchor({ side: 'EAST', status: 'agrees' }, mondayOfTheDecember28Week)).toBeNull()
+    expect(proposedAnchor({ pageWarns: false, status: 'closed' }, mondayOfTheDecember28Week)).toBeNull()
+    expect(proposedAnchor({ dates: '12/23 - 12/25', status: 'stale' }, mondayOfTheDecember28Week)).toBeNull()
+    expect(proposedAnchor({ status: 'missing' }, mondayOfTheDecember28Week)).toBeNull()
   })
 })
