@@ -1,5 +1,6 @@
 import { expect, test } from './fixtures.js'
 
+const closedWeek = new Date('2026-12-23T10:00:00-05:00')
 const eastWeek = new Date('2026-12-09T12:00:00-05:00')
 const lastMinuteOfWestWeek = new Date('2026-12-06T23:59:30-05:00')
 const westWeek = new Date('2026-12-02T12:00:00-05:00')
@@ -17,7 +18,7 @@ const shareCard = {
 }
 
 const themeWeeks = [
-  { at: new Date('2026-12-23T12:00:00-05:00'), side: 'EAST', theme: 'Christmas week', town: 'Grayson' },
+  { at: new Date('2027-12-22T12:00:00-05:00'), side: 'EAST', theme: 'Christmas week', town: 'Grayson' },
   { at: new Date('2026-12-30T12:00:00-05:00'), side: 'WEST', theme: 'New Year week', town: 'Olive Hill' },
   { at: new Date('2027-01-20T12:00:00-05:00'), side: 'EAST', theme: 'MLK Day week', town: 'Grayson' },
   { at: new Date('2027-02-10T12:00:00-05:00'), side: 'WEST', theme: 'Valentine’s week', town: 'Olive Hill' },
@@ -144,6 +145,7 @@ for (const { at, side, theme, town } of themeWeeks) {
 for (const [name, week] of [
   ['an EAST week', eastWeek],
   ['a WEST week', westWeek],
+  ['a closed week', closedWeek],
   ...themeWeeks.map(({ at, theme }) => [theme, at] as const),
 ] as const) {
   test(`has no accessibility violations in ${name}`, async ({ axe, homePage }) => {
@@ -160,13 +162,20 @@ for (const [moment, at, hours] of [
   ['Saturday', '2026-12-12T12:00:00-05:00', 'Done for this week. Next Wednesday they’re on the WEST side.'],
   ['Monday', '2026-12-14T12:00:00-05:00', 'Opens Wednesday at 8 AM.'],
   ['Tuesday', '2026-12-15T12:00:00-05:00', 'Opens Wednesday at 8 AM.'],
-  ['Christmas week', '2026-12-23T10:00:00-05:00', 'Open now until 2:30 PM. May close for the holiday.'],
+  ['New Year week', '2026-12-30T10:00:00-05:00', 'Open now until 2:30 PM. May close for the holiday.'],
 ] as const) {
   test(`says when the dumpsters are open on ${moment}`, async ({ homePage }) => {
     await homePage.goto(new Date(at))
     await expect(homePage.says(hours)).toBeVisible()
   })
 }
+
+test('says the dumpsters are closed, not a side or hours, in a closed week', async ({ homePage }) => {
+  await homePage.goto(closedWeek)
+  await expect(homePage.closed).toBeVisible()
+  await expect(homePage.says('Closed this week for Christmas.')).toBeVisible()
+  await expect(homePage.theme('Christmas week')).toBeVisible()
+})
 
 test('updates the hours when 2:30 PM passes in an open tab', async ({ homePage }) => {
   await homePage.goto(new Date('2026-12-09T14:29:30-05:00'))
