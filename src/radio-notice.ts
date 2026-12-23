@@ -18,15 +18,14 @@ const notice =
 
 export function checkNotice(html: string, now: Date): NoticeCheck {
   const text = pageText(html)
+  const closed: NoticeCheck | undefined = closure.test(text) ? { pageWarns: holidayOnAnOpenDay(now), status: 'closed' } : undefined
   const [, end, dates, month, day] = notice.exec(text) ?? []
-  if (!end || !dates || !month || !day) {
-    return closure.test(text) ? { pageWarns: holidayOnAnOpenDay(now), status: 'closed' } : { status: 'missing' }
-  }
+  if (!end || !dates || !month || !day) return closed ?? { status: 'missing' }
 
   const monday = mondayOf(easternDay(now))
   const daysThisWeek = Array.from({ length: 7 }, (_, offset) => isoDateFromEpochDay(monday + offset).slice(5))
   if (!daysThisWeek.includes(`${month.padStart(2, '0')}-${day.padStart(2, '0')}`)) {
-    return { dates: dates.trim(), status: 'stale' }
+    return closed ?? { dates: dates.trim(), status: 'stale' }
   }
 
   const radio = end.toUpperCase() as Side

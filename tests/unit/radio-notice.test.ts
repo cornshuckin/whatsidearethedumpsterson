@@ -49,6 +49,11 @@ describe('checkNotice', () => {
     expect(checkNotice(page, wednesdayOfTheNovember30Week)).toEqual({ page: 'WEST', radio: 'EAST', status: 'disagrees' })
   })
 
+  it('reports a closure when the side notice beside it is from another week', () => {
+    const page = radioPage(`${closedForChristmas}. Carter County clean up dumpsters will be open on the EAST END of Carter County this week (12/16 - 12/18)`)
+    expect(checkNotice(page, wednesdayOfTheDecember21Week)).toEqual({ pageWarns: true, status: 'closed' })
+  })
+
   it('reports a closure the page gives no warning for', () => {
     expect(checkNotice(radioPage(closedForChristmas), wednesdayOfTheNovember30Week)).toEqual({ pageWarns: false, status: 'closed' })
   })
