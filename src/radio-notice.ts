@@ -1,20 +1,28 @@
 import { easternDay, isoDateFromEpochDay, mondayOf } from './eastern'
+import { holidayOnAnOpenDay } from './hours'
 import { type Side, sideFor } from './side'
 
 export type NoticeCheck =
   | { dates: string; status: 'stale' }
   | { page: Side; radio: Side; status: 'disagrees' }
+  | { pageWarns: boolean; status: 'closed' }
   | { side: Side; status: 'agrees' }
   | { status: 'missing' }
 
+const closure = /clean up dumpsters will be CLOSED this week/i
 const excerptAfter = 200
 const excerptBefore = 100
+
+const wednesday = 2
 
 const notice =
   /clean up dumpsters will be open on the (EAST|WEST) END of Carter County this week\D{0,6}\(((\d{1,2})\/(\d{1,2})[^)]*)\)/i
 
 export function checkNotice(html: string, now: Date): NoticeCheck {
-  const [, end, dates, month, day] = notice.exec(pageText(html)) ?? []
+  const text = pageText(html)
+  if (closure.test(text)) return { pageWarns: holidayOnAnOpenDay(now), status: 'closed' }
+
+  const [, end, dates, month, day] = notice.exec(text) ?? []
   if (!end || !dates || !month || !day) return { status: 'missing' }
 
   const monday = mondayOf(easternDay(now))
@@ -26,6 +34,14 @@ export function checkNotice(html: string, now: Date): NoticeCheck {
   const radio = end.toUpperCase() as Side
   const page = sideFor(now)
   return radio === page ? { side: page, status: 'agrees' } : { page, radio, status: 'disagrees' }
+}
+
+export function needsAttention(check: NoticeCheck, now: Date): boolean {
+  if (check.status === 'agrees') return false
+  if (check.status === 'closed' && check.pageWarns) return false
+  if (check.status === 'disagrees') return true
+  const day = easternDay(now)
+  return day - mondayOf(day) >= wednesday
 }
 
 export function noticeExcerpt(html: string): string {

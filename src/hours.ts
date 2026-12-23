@@ -8,6 +8,16 @@ const openingTime = 8 * 60
 const thursday = 3
 const wednesday = 2
 
+export function holidayOnAnOpenDay(instant: Date): boolean {
+  const holiday = themeFor(instant)
+  if (!holiday) return false
+  const monday = mondayOf(easternDay(instant))
+  return [wednesday, thursday, friday].some((offset) => {
+    const date = isoDateFromEpochDay(monday + offset)
+    return holidaysIn(Number(date.slice(0, 4)))[holiday] === date
+  })
+}
+
 export function hoursFor(instant: Date): string {
   const day = easternDay(instant)
   const weekday = day - mondayOf(day)
@@ -26,14 +36,4 @@ export function hoursFor(instant: Date): string {
           ? 'Open now until 2:30 PM.'
           : 'Opens tomorrow at 8 AM.'
   return holidayOnAnOpenDay(instant) ? `${status} May close for the holiday.` : status
-}
-
-function holidayOnAnOpenDay(instant: Date): boolean {
-  const holiday = themeFor(instant)
-  if (!holiday) return false
-  const monday = mondayOf(easternDay(instant))
-  return [wednesday, thursday, friday].some((offset) => {
-    const date = isoDateFromEpochDay(monday + offset)
-    return holidaysIn(Number(date.slice(0, 4)))[holiday] === date
-  })
 }
